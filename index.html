@@ -238,11 +238,12 @@
   .steps.three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .way.none p{font-size:13px;color:var(--sub);margin-top:10px}
   .way.none p strong{color:var(--ink)}
-  .grid-legend{display:none;align-items:center;gap:8px;flex-wrap:wrap;font-size:11.5px;color:var(--sub);margin:0 0 10px}
-  .grid-legend b{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--pale);border:1.5px solid var(--green);color:var(--green-d);font-size:10.5px}
+  .grid-legend{display:flex;align-items:center;gap:6px 18px;flex-wrap:wrap;font-size:12.5px;color:var(--sub);margin:0 0 12px}
+  .grid-legend b{display:inline-block;border-radius:8px;padding:1px 8px;margin-right:7px;background:var(--pale);border:1.5px solid var(--green);color:var(--green-d);font-size:12px}
   .cways{display:flex;gap:6px;flex-wrap:wrap;font-size:12px;font-weight:700}
   .cways span{border-radius:8px;padding:2px 10px;border:1.5px solid var(--line)}
   .cways .yes{background:var(--pale);border-color:var(--green);color:var(--green-d)}
+  .cways .rec,.grid-legend .rec{background:#FFF3C4;border-color:#E0B520;color:var(--ink)}
   .cways .no{color:var(--sub);border-style:dashed}
   @media (max-width:700px){ .two,.steps.three{grid-template-columns:1fr} .two>.pcol:first-child{order:1} #howEasy{order:2} .two>.pcol:nth-child(2){order:3} #howFull{order:4} }
 
@@ -436,14 +437,10 @@
     .chead span{font-size:10.5px;display:block;margin-top:1px}
     .card p{font-size:11.5px;line-height:1.55;flex:none;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     .card .tags{display:none}
-    .cways{gap:5px;margin-top:auto}
-    .cways span{font-size:0;width:24px;height:24px;padding:0;border-radius:50%;display:grid;place-items:center}
-    .cways span::before{content:attr(data-s);font-size:11.5px;font-weight:900}
-    .cfoot{padding-top:6px;justify-content:flex-end;position:absolute;right:10px;bottom:10px;border:0}
-    .cfoot span{display:none}
-    .cfoot i{width:24px;height:24px;font-size:12px}
+    .cways{gap:4px;margin-top:auto}
+    .cways span{font-size:11px;padding:2px 5px;border-radius:7px;white-space:nowrap}
+    .cfoot{display:none}
     .card{position:relative}
-    .cways{padding-right:34px}
     .card.soon{min-height:120px;font-size:11.5px}
     .grid-legend{display:flex}
     .fbody{padding:22px 20px}
@@ -678,7 +675,7 @@
         <div><h2>アプリ一覧</h2><p>カードを押すと、できることと「はじめかた」が開きます。</p></div>
         <div class="tabwrap"><div class="tabs" id="tabs"></div><div class="tabs stabs" id="stabs"></div></div>
       </div>
-      <div class="grid-legend"><b>か</b>かんたん　<b>ど</b>どっぷり　<span>（色がついているものが使えます）</span></div>
+      <div class="grid-legend"><span><b class="yes">すぐ使える</b>ひらくだけの「かんたん」</span><span><b class="yes rec">記録が残る</b>先生のシートにたまる「どっぷり」</span></div>
       <p class="found" id="found" aria-live="polite"></p>
       <div class="grid" id="grid"></div>
       <div class="empty" id="empty"><p id="emptyT"></p><button type="button" class="btn ghost" id="emptyAll">すべてのアプリを見る</button><p class="ask">「こんなアプリがほしい」は、<a href="https://x.com/nagi_teacher01">XのDM</a>で教えてください。</p></div>
@@ -971,7 +968,7 @@ var APPS = DATA.apps || [];
       '<div class="tags">' + a.tags.map(function(t){
         var cls = t === "子ども向け" ? " t-kids" : (t === "無料" ? " t-free" : "");
         return '<span class="tag' + cls + '">' + esc(t) + '</span>'; }).join("") + '</div>' +
-      '<div class="cways"><span data-s="か" title="かんたん" class="' + (a.tryUrl || a.openUrl ? 'yes' : 'no') + '">かんたん' + (a.tryUrl || a.openUrl ? '' : 'なし') + '</span><span data-s="ど" title="どっぷり" class="' + (a.copyUrl ? 'yes' : 'no') + '">どっぷり' + (a.copyUrl ? '' : (a.fullSoon ? '準備中' : 'なし')) + '</span></div>' +
+      '<div class="cways">' + (a.tryUrl || a.openUrl ? '<span class="yes">すぐ使える</span>' : '') + (a.copyUrl ? '<span class="yes rec">記録が残る</span>' : (a.fullSoon ? '<span class="no">記録版 準備中</span>' : '')) + '</div>' +
       '<div class="cfoot"><span>できること・はじめかた</span><i>→</i></div></button>';
   }
   function applyCounts(){
