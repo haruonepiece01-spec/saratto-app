@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>さらっと 自主学習（4年）</title>
+<meta name="claude:search" content="小学4年生向けの自主学習メニュー40種類。メニューを押すと、やり方3つと、1センチ方眼ノート1ページ分の見本、題材をかえる例、おうちの方への一言が出る。教科・時間でしぼりこみ、おまかせで3つ選べる。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Yomogi&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1d211f;--sub:#5f6662;--line:#dfe3df;--main:#1e8a5e;--deep:#146043;--pale:#e9f4ee;--yel:#ffd84d}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.7 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+rt{font-size:.5em;font-weight:500}[hidden]{display:none!important}
+.top{position:sticky;top:0;z-index:9;background:#fff;border-bottom:2px solid var(--line)}
+.top>div,main{max-width:1080px;margin:auto;padding:10px 16px}
+.top>div{display:flex;align-items:center;gap:10px;min-height:62px}
+h1{font-size:21px;font-weight:900;margin:0;flex:1;line-height:1.3}h1 small{font-size:13px;color:var(--sub);font-weight:700;margin-left:6px;white-space:nowrap}
+.pill{background:var(--pale);color:var(--deep);font-weight:900;border-radius:99px;padding:5px 14px;white-space:nowrap}
+.btn{min-height:48px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:900;padding:8px 18px;box-shadow:0 3px 0 var(--line)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.go{background:var(--main);border-color:var(--main);color:#fff;box-shadow:0 3px 0 var(--deep)}
+@media (prefers-reduced-motion:no-preference){.pop{animation:p .5s}@keyframes p{40%{transform:scale(1.14)}}}
+</style>
+</head>
+<body>
+<header class="top"><div><button class="btn" id="back" hidden>← もどる</button><h1 id="ttl">さらっと 自主学習<small>4年生</small></h1><span class="pill" id="cnt" style="margin-left:auto"></span></div></header>
+<main id="home">
+<style>
+.omk{background:var(--yel);border-radius:20px;padding:16px 18px;display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:6px 0 16px}
+.omk p{margin:0;flex:1 1 210px;font-weight:900;font-size:20px;line-height:1.4}.omk .btn{border-color:var(--ink);background:var(--ink);color:#fff;box-shadow:none;font-size:18px}
+.fl{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.ch{min-height:44px;border-radius:99px;border:2px solid var(--line);background:#fff;font-weight:700;padding:4px 15px}.ch[aria-pressed=true]{background:var(--main);border-color:var(--main);color:#fff}
+.st{display:flex;align-items:center;gap:12px;margin:14px 0 8px;font-weight:900}.st span{flex:1}
+.gr{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px}
+.cd{text-align:left;border:2px solid var(--line);border-radius:18px;background:#fff;padding:12px 14px;box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;gap:4px}
+.cd:active{transform:translateY(2px);box-shadow:0 2px 0 var(--line)}
+.cd b,h2{word-break:keep-all;overflow-wrap:anywhere}.cd b{font-weight:900;font-size:18px;line-height:1.6}.cd i{font-style:normal;font-weight:900;font-size:20px;color:var(--c)}
+.cd span{font-size:14px;color:var(--sub);line-height:1.75}.rw{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tg{font-size:13px!important;font-weight:700;border-radius:99px;padding:1px 10px;border:1.5px solid var(--line);color:var(--ink)!important}.tg.f{background:#fff3bf;border-color:#e0b400}.tg.d{background:var(--main);border-color:var(--main);color:#fff!important}
+.ft{margin:30px 0 40px;border-top:2px solid var(--line);padding-top:14px;font-size:14px;color:var(--sub)}
+@media(max-width:520px){.fl{gap:7px}.ch{padding:4px 11px;font-size:15px}.gr{grid-template-columns:1fr 1fr;gap:10px}.cd{padding:10px 11px}.cd b{font-size:16px}.cd span.ld{display:none}}
+</style>
+<div class="omk"><p>きょうは、どれにする？</p><button class="btn" id="omk">おまかせで3つ</button></div>
+<div class="fl" id="fc" role="group" aria-label="教科"></div>
+<div class="fl" id="fm" role="group" aria-label="時間"></div>
+<div class="st"><span id="cap"></span><button class="btn" id="all" hidden>全部見る</button></div>
+<div class="gr" id="gr"></div>
+<div class="ft"><button class="btn" id="oh">おうちの方へ</button><p>「やった！」の数は、このタブレットやスマホの中だけに残ります。<br>つくった人：ひろき（さらっとアプリ）</p></div>
+</main>
+<main id="det" hidden>
+<style>
+#det{padding-bottom:110px}.two{display:grid;gap:4px}@media(min-width:820px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);grid-template-rows:auto 1fr;gap:0 26px;align-items:start}.two .sm{grid-column:2;grid-row:1/3}}
+h2{font-size:26px;font-weight:900;margin:8px 0 2px;line-height:1.55}h2 em{font-style:normal;color:var(--c);margin-right:8px}
+h3{font-size:18px;font-weight:900;margin:20px 0 6px}.ld{margin:4px 0}
+ol{margin:0;padding:0;list-style:none;counter-reset:a}ol li{counter-increment:a;display:flex;gap:10px;padding:8px 0;border-bottom:1.5px solid var(--line);font-size:17px}ol li>span{flex:1}
+ol li::before{content:counter(a);flex:none;width:30px;height:30px;border-radius:50%;background:var(--c);color:#fff;font-weight:900;display:grid;place-items:center;margin-top:2px}
+.kb{order:1}.ka{display:grid;gap:8px}.ka button{text-align:left;min-height:50px;border-radius:14px;border:2px solid var(--line);background:#fff;font-weight:700;padding:6px 14px}.ka button[aria-pressed=true]{border-color:var(--main);background:var(--pale)}
+.me{border:2.5px solid #c92a2a;border-radius:14px;padding:10px 14px;margin-top:10px;font-size:19px;font-weight:700}.me b{color:#c92a2a;display:block;font-size:14px}
+.wa{background:#ffe3e3;border-radius:12px;padding:8px 14px;font-weight:700;margin:12px 0 0}
+.ho{background:var(--pale);border-radius:14px;padding:12px 16px;margin-top:20px}.ho b{color:var(--deep)}.ho p{margin:2px 0 0}
+.sm figure{margin:0;border:2px solid var(--line);border-radius:10px;background:#fff;overflow:hidden}.sm svg{display:block;width:100%;height:auto}
+.sm p{margin:8px 2px;color:var(--sub);font-size:14px}
+svg text{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}svg text.m{font-family:Yomogi,"Zen Maru Gothic",sans-serif;text-anchor:start}svg text[data-a=c]{text-anchor:middle}svg text[data-a=e]{text-anchor:end}
+svg path,svg g{stroke-linecap:round;stroke-linejoin:round}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:2px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));z-index:8}.bar>div{max-width:1048px;margin:auto;display:flex;gap:12px;align-items:center}.bar .go{flex:1;min-height:56px;font-size:20px}.bar span{font-weight:900;color:var(--deep);white-space:nowrap}
+.un{border:0;background:none;text-decoration:underline;color:var(--sub);min-height:44px;padding:0 4px;white-space:nowrap}
+@media print{body *{visibility:hidden}.sm figure,.sm figure *{visibility:visible}.sm figure{position:fixed;inset:0;border:0;border-radius:0}.top,.bar{display:none}}
+</style>
+<div class="two"><div><h2 id="dt"></h2><div class="rw" id="dg"></div><p class="ld" id="dl"></p><p class="wa" id="dw" hidden></p>
+<h3>やり方</h3><ol id="ds"></ol></div>
+<div class="kb"><h3>自分の1ページにするなら</h3><p class="ld">見本とちがう題材でやってみよう。押すと、めあてが出ます。</p><div class="ka" id="dk"></div><div class="me" id="dm" hidden aria-live="polite"></div>
+<div class="ho"><b>おうちの方へ</b><p id="dh"></p></div></div>
+<div class="sm"><h3 style="margin-top:8px">ノートの見本</h3><figure id="fg"></figure><p>見本は、つくった例です。同じでなくて大丈夫。まちがえたり、書き直したりしてもいいよ。</p><button class="btn" id="pr" hidden>見本を印刷する</button></div></div>
+<div class="bar"><div><button class="btn go" id="dn">やった！</button><span id="dc"></span><button class="un" id="ud" hidden>1つもどす</button></div></div>
+</main>
+<main id="hom" hidden>
+<style>#hom{max-width:760px;padding-bottom:50px}#hom p{margin:6px 0}#hom ul{margin:4px 0;padding-left:1.3em}#hom dl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:6px 0}#hom dt{font-weight:900;color:var(--deep)}#hom dd{margin:0}</style>
+<h2>おうちの方へ</h2>
+<p>「自主学習、何をしたらいいの？」と手が止まったときに、お子さんが<b>自分で選ぶ</b>ためのメニューです。40こ全部やる必要はありません。</p>
+<h3>使い方</h3><ul><li>1つ選んで、やり方と見本を見ます。</li><li>書くのは、いつものノートです。見本は1センチ方眼（横15×たて22マス）です。</li><li>終わったら「やった！」を押します。何回でも押せます。</li></ul>
+<h3>声をかけるなら</h3><dl><dt>始める前</dt><dd>「きょうは、どれが気になる？」</dd><dt>とちゅう</dt><dd>「そこ、どうやって考えたの？」</dd><dt>終わったあと</dt><dd>「やってみて、何かわかった？」</dd></dl>
+<p>できばえよりも、「自分で選んだこと」や「続けていること」を言葉にしてもらえると、次の一歩につながります。</p>
+<h3>見本について</h3><p>見本は、4年生のノートを思いうかべてつくった例です。本物の子どもの作品ではありません。写すだけで終わらないように、題材をかえる例を3つずつ入れました。</p>
+<h3>気をつけてほしいこと</h3><ul><li>火や包丁、カッターを使うとき、夜に外へ出るときは、必ず大人といっしょにお願いします。</li><li>習っていないものは、とばして大丈夫です。学校によって進み方がちがいます。</li><li>記録は、この端末の中だけに残ります。名前や番号は入れません。データを消したり機種を変えたりすると、なくなります。</li></ul>
+</main>
+<script src="mihon.js"></script>
+<script>
+{
+const A=[{"n": 1, "t": "漢字3つで 文づくり", "p": "漢字3つで 文づくり", "c": 0, "m": 10, "f": 0, "l": "習った漢字を3つえらんで、1つの文にする。", "s": ["漢字ドリルや教科書から、漢字を3つえらぶ。", "3つ全部を使って、1つの文を作る。", "意味が通るか、声に出してたしかめる。"], "k": [["テストでまちがえた漢字", "まちがえた漢字3つで文を作る。"], ["同じ部首の漢字", "同じ部首の漢字3つで文を作る。"], ["すきな漢字", "すきな漢字3つで、わらえる文を作る。"]], "h": "できた文を声に出して読んでもらうと、もう1文書きたくなります。", "w": ""},
+{"n": 2, "t": "同じ漢字の ことば集め", "p": "同じ漢字の ことば集め", "c": 0, "m": 10, "f": 0, "l": "1つの漢字を決めて、その字が入る言葉を集める。", "s": ["漢字を1つ決める。", "知っている言葉を、思いつくだけ書く。", "読み方で分けて、足りない言葉を<ruby>辞典<rt>じてん<\/rt><\/ruby>でさがす。"], "k": [["「生」", "「生」がつく言葉を集める。"], ["「手」", "「手」がつく言葉を集める。"], ["自分の名前の漢字", "名前の漢字がつく言葉を集める。"]], "h": "「こんな言葉もあるよ」と1つだけ教えると、読み方のちがいに気づきます。", "w": ""},
+{"n": 3, "t": "<ruby>辞典<rt>じてん<\/rt><\/ruby>で はじめまして", "p": "辞典で はじめまして", "c": 0, "m": 10, "f": 0, "l": "<ruby>国語辞典<rt>こくごじてん<\/rt><\/ruby>をひらいて、知らない言葉に出会う。", "s": ["<ruby>辞典<rt>じてん<\/rt><\/ruby>を、目をつぶってひらく。", "知らない言葉を3つえらび、意味を書く。", "その言葉を使って、自分の文を作る。"], "k": [["「あ」のページだけ", "「あ」で始まる言葉を3つ見つける。"], ["カタカナの言葉", "カタカナの言葉を3つ調べる。"], ["気持ちを表す言葉", "気持ちを表す言葉を3つ見つける。"]], "h": "その日のうちに、会話の中で1回使ってみてください。", "w": ""},
+{"n": 4, "t": "体の<ruby>慣用句<rt>かんようく<\/rt><\/ruby> 集め", "p": "体の慣用句 集め", "c": 0, "m": 10, "f": 0, "l": "耳・手・足など、体が入った<ruby>慣用句<rt>かんようく<\/rt><\/ruby>を集める。", "s": ["体のどこかを1つえらぶ。", "その言葉が入る<ruby>慣用句<rt>かんようく<\/rt><\/ruby>を、<ruby>辞典<rt>じてん<\/rt><\/ruby>でさがす。", "意味を表にして、1つは文を作る。"], "k": [["「目」だけ", "「目」が入った<ruby>慣用句<rt>かんようく<\/rt><\/ruby>を集める。"], ["動物の<ruby>慣用句<rt>かんようく<\/rt><\/ruby>", "動物が入った<ruby>慣用句<rt>かんようく<\/rt><\/ruby>を集める。"], ["食べ物の<ruby>慣用句<rt>かんようく<\/rt><\/ruby>", "食べ物が入った<ruby>慣用句<rt>かんようく<\/rt><\/ruby>を集める。"]], "h": "「それ、耳がいたいなあ」と、わざと使ってみるのもおすすめです。", "w": ""},
+{"n": 5, "t": "きょうの 五・七・五", "p": "きょうの 五・七・五", "c": 0, "m": 10, "f": 0, "l": "きょう見つけた<ruby>季節<rt>きせつ<\/rt><\/ruby>を、五・七・五にする。", "s": ["まどの外や帰り道で、<ruby>季節<rt>きせつ<\/rt><\/ruby>を見つける。", "思いついた言葉を、メモにどんどん書く。", "五・七・五にならべて、1回は直してみる。"], "k": [["食べ物", "<ruby>季節<rt>きせつ<\/rt><\/ruby>の食べ物で五・七・五を作る。"], ["におい・音", "音かにおいが入った五・七・五を作る。"], ["家の人のようす", "家の人のことを五・七・五にする。"]], "h": "うまい・へたより、「何を見つけたの？」と聞いてもらえるとうれしいです。", "w": ""},
+{"n": 6, "t": "書き写し 名人", "p": "書き写し 名人", "c": 0, "m": 20, "f": 0, "l": "すきな本の文を、ていねいに書き写す。", "s": ["書き写す場所を決める。", "点や丸、かぎかっこも同じように写す。", "いちばんすきな1文をえらぶ。"], "k": [["教科書のすきな場面", "教科書のすきな場面を書き写す。"], ["図かんの<ruby>説明<rt>せつめい<\/rt><\/ruby>", "図かんの<ruby>説明<rt>せつめい<\/rt><\/ruby>を正しく書き写す。"], ["すきな本の書き出し", "本の書き出しを書き写す。"]], "h": "字の数より「どこがすきだった？」を聞いてあげてください。", "w": ""},
+{"n": 7, "t": "本の しょうかいカード", "p": "本の しょうかいカード", "c": 0, "m": 20, "f": 0, "l": "読んだ本を、友だちにすすめるつもりで書く。", "s": ["本の題名と、書いた人を書く。", "どんな話か、2文くらいで書く。", "すきな場面と、おすすめしたい人を書く。"], "k": [["さいきん読んだ本", "友だちが読みたくなるように書く。"], ["小さいころすきだった絵本", "すきだった絵本をしょうかいする。"], ["図かん", "図かんのおもしろさをつたえる。"]], "h": "お子さんがすすめた本を、少しだけでも読んでみてください。", "w": ""},
+{"n": 8, "t": "どっち？ 理由を2つ", "p": "どっち？ 理由を2つ", "c": 0, "m": 20, "f": 0, "l": "どちらがいいかを決めて、理由を2つ書く。", "s": ["「どっち？」の問題を1つ決める。", "自分の考えと、理由を2つ書く。", "はんたいの考えも書いて、もう一度まとめる。"], "k": [["夏と冬、どっち？", "夏と冬のどちらがいいか、理由を2つ書く。"], ["本とまんが、どっち？", "本とまんがのどちらがいいか、理由を2つ書く。"], ["犬とねこ、どっち？", "犬とねこのどちらがいいか、理由を2つ書く。"]], "h": "あえてはんたいの立場で、少しだけ言い返してみてください。", "w": ""},
+{"n": 9, "t": "自分の<ruby>質問<rt>しつもん<\/rt><\/ruby>で インタビュー", "p": "自分の質問で インタビュー", "c": 0, "m": 20, "f": 1, "l": "自分で考えた<ruby>質問<rt>しつもん<\/rt><\/ruby>を、おうちの人に聞く。", "s": ["聞きたいことを3つ考えて、ノートに書く。", "聞きながらメモする。マス目は気にしない。", "答えを聞いて、「もう1つ」<ruby>質問<rt>しつもん<\/rt><\/ruby>する。"], "k": [["仕事のこと", "仕事のことを<ruby>質問<rt>しつもん<\/rt><\/ruby>して、記事にする。"], ["子どものころの遊び", "子どものころの遊びを聞く。"], ["自分が生まれた日", "自分が生まれた日のことを聞く。"]], "h": "短く答えるより、少しだけ話を広げると「もう1つ」が出てきます。答えたくないことは、ことわって大丈夫です。", "w": ""},
+{"n": 10, "t": "まちがい直し 名人", "p": "まちがい直し 名人", "c": 1, "m": 20, "f": 0, "l": "まちがえた問題を2〜3問えらんで、もう一度とく。", "s": ["テストやドリルから、まちがえた問題をえらぶ。", "どこでまちがえたか、わけを書く。", "もう一度といて、答えをたしかめる。"], "k": [["計算ドリル", "計算のまちがい直し名人をする。"], ["漢字テスト", "漢字のまちがい直し名人をする。"], ["文章問題", "文章問題のまちがい直し名人をする。"]], "h": "点数ではなく、「わけが見つかったね」を言葉にしてあげてください。", "w": ""},
+{"n": 11, "t": "サイコロ わり算", "p": "サイコロ わり算", "c": 1, "m": 10, "f": 0, "l": "サイコロをふって、出た数でわり算をする。", "s": ["サイコロを3回ふる。", "出た数で □□÷□ の筆算を作る。", "といたら、たしかめ算をする。"], "k": [["3けた÷1けた", "サイコロ4回で、3けたのわり算をする。"], ["かけ算", "サイコロで、かけ算の筆算をする。"], ["小数", "サイコロで、小数の計算を作る。"]], "h": "サイコロをふる役をしてもらえると、ゲームのようになります。", "w": ""},
+{"n": 12, "t": "問題を つくろう", "p": "問題を つくろう", "c": 1, "m": 20, "f": 1, "l": "身の回りの数を使って、文章問題を作る。", "s": ["家の中から、使えそうな数を見つける。", "問題の文と、式と答えを書く。", "おうちの人にといてもらう。"], "k": [["おかしの数", "おかしの数で、わり算の問題を作る。"], ["買い物", "おつりをもとめる問題を作る。"], ["時間", "時間をもとめる問題を作る。"]], "h": "わざとまちがえてみると、お子さんが先生役になって説明してくれます。", "w": ""},
+{"n": 13, "t": "がい数で お買い物", "p": "がい数で お買い物", "c": 1, "m": 20, "f": 1, "l": "ちらしやレシートのねだんを、がい数で<ruby>見積<rt>みつ<\/rt><\/ruby>もる。", "s": ["ねだんを4つえらんで、表に書く。", "百の位までのがい数にして、合計する。", "本当の合計とくらべる。"], "k": [["カレーの<ruby>材料<rt>ざいりょう<\/rt><\/ruby>", "カレーの<ruby>材料<rt>ざいりょう<\/rt><\/ruby>のねだんを<ruby>見積<rt>みつ<\/rt><\/ruby>もる。"], ["1000円で買えるもの", "1000円で買えるかを<ruby>見積<rt>みつ<\/rt><\/ruby>もる。"], ["外で食べるなら", "メニュー表の合計を<ruby>見積<rt>みつ<\/rt><\/ruby>もる。"]], "h": "買い物のときに「全部でいくらくらい？」と聞くのも、よい練習です。", "w": ""},
+{"n": 14, "t": "家の <ruby>面積<rt>めんせき<\/rt><\/ruby> はかり", "p": "家の 面積 はかり", "c": 1, "m": 20, "f": 0, "l": "つくえやまどの、たてと横をはかって<ruby>面積<rt>めんせき<\/rt><\/ruby>を出す。", "s": ["はかるものを決めて、<ruby>面積<rt>めんせき<\/rt><\/ruby>を予想する。", "たてと横を、ものさしやメジャーではかる。", "式を書いて、<ruby>面積<rt>めんせき<\/rt><\/ruby>をもとめる。"], "k": [["自分の部屋", "部屋のゆかの<ruby>面積<rt>めんせき<\/rt><\/ruby>をもとめる。"], ["本やノート", "本の表紙の<ruby>面積<rt>めんせき<\/rt><\/ruby>をくらべる。"], ["L字の形", "2つに分けて、L字の形の<ruby>面積<rt>めんせき<\/rt><\/ruby>をもとめる。"]], "h": "メジャーのはしを、持ってあげると正しくはかれます。", "w": ""},
+{"n": 15, "t": "角度 さがし", "p": "角度 さがし", "c": 1, "m": 20, "f": 0, "l": "家の中にある角を、<ruby>分度器<rt>ぶんどき<\/rt><\/ruby>ではかる。", "s": ["角のあるものを見つける。", "先に、何度くらいか予想する。", "<ruby>分度器<rt>ぶんどき<\/rt><\/ruby>ではかって、予想とくらべる。"], "k": [["時計のはり", "時計のはりが作る角を調べる。"], ["すべり台や坂", "坂の角度を調べる。"], ["自分のうで", "うでを曲げたときの角をはかる。"]], "h": "「それ、何度くらい？」と、先に予想を聞いてみてください。", "w": ""},
+{"n": 16, "t": "小数 さがし", "p": "小数 さがし", "c": 1, "m": 10, "f": 0, "l": "家の中から、小数を10こ見つける。", "s": ["飲み物や電池など、数が書いてあるものをさがす。", "見つけた小数を、<ruby>単位<rt>たんい<\/rt><\/ruby>もつけて書く。", "気づいたことを書く。"], "k": [["台所だけ", "台所で、小数を10こ見つける。"], ["ニュースや新聞", "ニュースに出てくる小数を集める。"], ["小さい<ruby>順<rt>じゅん<\/rt><\/ruby>", "見つけた長さを、小さい<ruby>順<rt>じゅん<\/rt><\/ruby>にならべる。"]], "h": "レシートや体温計など、意外な所にもあります。いっしょにさがすと楽しいです。", "w": ""},
+{"n": 17, "t": "気温の 折れ線グラフ", "p": "気温の 折れ線グラフ", "c": 1, "m": 30, "f": 0, "l": "2時間ごとに気温をはかって、グラフにする。", "s": ["はかる時こくと、場所を決める。", "同じ場所の日かげで、気温をはかって書く。", "折れ線グラフにして、<ruby>変<rt>か<\/rt><\/ruby>わり方を読む。"], "k": [["雨やくもりの日", "くもりの日の気温の<ruby>変<rt>か<\/rt><\/ruby>わり方を調べる。"], ["部屋の気温", "部屋の気温の<ruby>変<rt>か<\/rt><\/ruby>わり方を調べる。"], ["1週間の気温", "朝の気温を1週間調べる。"]], "h": "休みの日に向いています。時間になったら、声をかけてあげてください。", "w": ""},
+{"n": 18, "t": "箱を 開いてみよう", "p": "箱を 開いてみよう", "c": 1, "m": 30, "f": 1, "l": "おかしの箱を切り開いて、広げた形をノートに写す。", "s": ["箱の<ruby>辺<rt>へん<\/rt><\/ruby>を、はさみで切って開く。", "広げた形を、ノートに写す。", "同じ形の面を見つけて、しるしをつける。"], "k": [["ちがう切り方", "ちがう切り方で、箱を開いてみる。"], ["サイコロの形", "サイコロの形を開いた図をかく。"], ["ふたのある箱", "ふたのある箱を開いて調べる。"]], "h": "かたい箱は、切るのを手つだってください。3学期の学習の先取りになります。", "w": "はさみやカッターを使うときは、おうちの人といっしょに。"},
+{"n": 19, "t": "月の 動き", "p": "月の 動き", "c": 2, "m": 20, "f": 1, "l": "1時間あけて、月の場所を2回かく。", "s": ["月が見える場所を決めて、目じるしをかく。", "月の形と場所をかく。", "1時間後、同じ場所からもう一度かく。"], "k": [["朝の月", "朝に見える月の動きを調べる。"], ["1週間の月", "同じ時こくの月の形をくらべる。"], ["太陽でできたかげ", "ぼうのかげの動きを調べる。"]], "h": "月が見える時間は、日によって変わります。先に調べておくと安心です。", "w": "夜に外へ出るときは、おうちの人といっしょに。太陽は、直せつ見ないこと。"},
+{"n": 20, "t": "冬の 星ざ さがし", "p": "冬の 星ざ さがし", "c": 2, "m": 20, "f": 1, "l": "冬の夜空で、オリオン<ruby>座<rt>ざ<\/rt><\/ruby>をさがす。", "s": ["南の空の、三つならんだ星をさがす。", "見えた星を、点でノートにかく。", "色や明るさのちがいを書く。"], "k": [["冬の大三角", "冬の大三角を見つける。"], ["いちばん明るい星", "いちばん明るい星をさがす。"], ["ちがう時こく", "時こくを<ruby>変<rt>か<\/rt><\/ruby>えて、星の場所をくらべる。"]], "h": "外に出て5分ほどすると、目がなれて星がふえて見えます。あたたかくして出かけてください。", "w": "夜に外へ出るときは、かならずおうちの人といっしょに。"},
+{"n": 21, "t": "水の ゆくえ", "p": "水の ゆくえ", "c": 2, "m": 20, "f": 0, "l": "コップの水がどうなるか、3日間くらべる。", "s": ["同じコップ2つに、同じ<ruby>量<rt>りょう<\/rt><\/ruby>の水を入れる。", "1つだけラップをして、同じ場所におく。", "毎日同じ時こくに、水の高さをはかる。"], "k": [["日なたと日かげ", "日なたと日かげで、水のへり方をくらべる。"], ["コップと皿", "入れ物の形で、水のへり方をくらべる。"], ["ぬれたタオル", "タオルがかわく時間を調べる。"]], "h": "こぼれない場所を、いっしょに決めてあげてください。", "w": ""},
+{"n": 22, "t": "木の 冬ごし", "p": "木の 冬ごし", "c": 2, "m": 20, "f": 0, "l": "近くの木のえだ先を、よく見てかく。", "s": ["葉が落ちた木をえらぶ。", "えだの先を、近くでよく見る。", "<ruby>芽<rt>め<\/rt><\/ruby>の形・色・大きさをかく。"], "k": [["ちがう木とくらべる", "2つの木の<ruby>芽<rt>め<\/rt><\/ruby>をくらべる。"], ["冬の草", "冬の草のすがたを調べる。"], ["1か月後", "同じ<ruby>芽<rt>め<\/rt><\/ruby>を、1か月後にもう一度見る。"]], "h": "えだを折らずに、見るだけでも十分です。", "w": ""},
+{"n": 23, "t": "<ruby>都道府県<rt>とどうふけん<\/rt><\/ruby> 3ヒントクイズ", "p": "都道府県 3ヒントクイズ", "c": 2, "m": 20, "f": 0, "l": "1つの県を調べて、3つのヒントでクイズを作る。", "s": ["<ruby>都道府県<rt>とどうふけん<\/rt><\/ruby>を1つえらんで、地図帳で調べる。", "場所・有名なもの・形から、ヒントを3つ作る。", "むずかしい<ruby>順<rt>じゅん<\/rt><\/ruby>にならべて、出題する。"], "k": [["住んでいる県", "自分の県の3ヒントクイズを作る。"], ["海のない県", "海のない県のクイズを作る。"], ["外国", "国の3ヒントクイズを作る。"]], "h": "1つ目のヒントで当てずに、少し考えこんでみてください。", "w": ""},
+{"n": 24, "t": "行ってみたい 県の旅", "p": "行ってみたい 県の旅", "c": 2, "m": 30, "f": 0, "l": "行きたい県をえらんで、1日の旅の計画を立てる。", "s": ["行きたい県と、行きたいわけを書く。", "行く所・食べる物を調べる。", "時こく表にして、むりがないか見直す。"], "k": [["自分の県をあんない", "自分の県をあんないする計画を立てる。"], ["食べ物の旅", "おいしい物をめぐる旅を計画する。"], ["<ruby>歴史<rt>れきし<\/rt><\/ruby>の旅", "古い<ruby>建物<rt>たてもの<\/rt><\/ruby>をめぐる旅を計画する。"]], "h": "「電車だと何時間かかる？」と聞くと、計画がぐっと本物になります。", "w": ""},
+{"n": 25, "t": "わが家の ごみ調べ", "p": "わが家の ごみ調べ", "c": 2, "m": 30, "f": 1, "l": "家で出るごみを、1週間数える。", "s": ["ごみの<ruby>種類<rt>しゅるい<\/rt><\/ruby>を書いた表を作る。", "1週間、出たごみの数を書く。", "多いごみをえらんで、へらす<ruby>方法<rt>ほうほう<\/rt><\/ruby>を考える。"], "k": [["プラスチックだけ", "プラスチックごみを数える。"], ["食べのこし", "食べのこしをへらす<ruby>方法<rt>ほうほう<\/rt><\/ruby>を考える。"], ["学校のごみ", "教室のごみを調べる。"]], "h": "表をごみ箱の近くにはって、家族みんなで書きこむと続きます。", "w": "われた物やとがった物には、さわらないこと。"},
+{"n": 26, "t": "水を 使うのは いつ？", "p": "水を 使うのは いつ？", "c": 2, "m": 10, "f": 0, "l": "家で水を使う回数を数える。", "s": ["水を使う場面を、思いつくだけ書く。", "1日、使うたびにしるしをつける。", "回数の多いものと、<ruby>量<rt>りょう<\/rt><\/ruby>の多いものを考える。"], "k": [["電気", "電気を使う場面を数える。"], ["水をへらす<ruby>作戦<rt>さくせん<\/rt><\/ruby>", "水を大切に使う<ruby>作戦<rt>さくせん<\/rt><\/ruby>を立てる。"], ["水はどこから？", "家の水がどこから来るか調べる。"]], "h": "水道の「使用量のお知らせ」を見せると、量の見当がつきます。", "w": ""},
+{"n": 27, "t": "わが家の ひなん計画", "p": "わが家の ひなん計画", "c": 2, "m": 30, "f": 1, "l": "<ruby>災害<rt>さいがい<\/rt><\/ruby>のときのことを、家族で話し合って決める。", "s": ["地しんや大雨のときの、集まる場所を決める。", "れんらくの<ruby>方法<rt>ほうほう<\/rt><\/ruby>を決める。", "持ち物と、自分の役わりを書く。"], "k": [["持ち出しぶくろの中身", "持ち出しぶくろの中身をたしかめる。"], ["大雨のとき", "大雨のときの行動を決める。"], ["通学路", "通学路のあぶない場所を調べる。"]], "h": "市や町のハザードマップを、いっしょに開いてみてください。", "w": ""},
+{"n": 28, "t": "一品 クッキング", "p": "一品 クッキング", "c": 3, "m": 30, "f": 1, "l": "おうちの人と1品作って、作り方を書く。", "s": ["作るものと、<ruby>材料<rt>ざいりょう<\/rt><\/ruby>を決める。", "おうちの人といっしょに作る。", "作り方を、番号をつけて書く。"], "k": [["おにぎり", "おいしいおにぎりの作り方を書く。"], ["サラダ", "<ruby>野菜<rt>やさい<\/rt><\/ruby>を使ったサラダを作る。"], ["みそしる", "わが家のみそしるの作り方を書く。"]], "h": "「ここは一人でやる」という所を、1つ決めてまかせてみてください。", "w": "火や<ruby>包丁<rt>ほうちょう<\/rt><\/ruby>を使うときは、かならずおうちの人といっしょに。食物アレルギーにも気をつけて。"},
+{"n": 29, "t": "お手つだい 3日間", "p": "お手つだい 3日間", "c": 3, "m": 20, "f": 1, "l": "同じお手つだいを3日<ruby>続<rt>つづ<\/rt><\/ruby>けて、くふうする。", "s": ["お手つだいを1つ決める。", "かかった時間と、くふうを書く。", "3日分をくらべて、気づいたことを書く。"], "k": [["せんたく物たたみ", "せんたく物を3日たたんで、くふうする。"], ["ふろそうじ", "ふろそうじを3日<ruby>続<rt>つづ<\/rt><\/ruby>けて、くふうする。"], ["げんかんそうじ", "げんかんを3日<ruby>続<rt>つづ<\/rt><\/ruby>けてきれいにする。"]], "h": "「助かった」に、「どこがどう助かったか」を足すと、次のくふうにつながります。", "w": "ふろやげんかんは、すべらないように気をつけて。"},
+{"n": 30, "t": "体力 チャレンジ", "p": "体力 チャレンジ", "c": 3, "m": 10, "f": 0, "l": "3日間<ruby>記録<rt>きろく<\/rt><\/ruby>をとって、こつを見つける。", "s": ["やることを1つ決めて、1日目の<ruby>記録<rt>きろく<\/rt><\/ruby>をとる。", "やり方を少し<ruby>変<rt>か<\/rt><\/ruby>えて、3日<ruby>続<rt>つづ<\/rt><\/ruby>ける。", "<ruby>記録<rt>きろく<\/rt><\/ruby>をグラフにして、こつを書く。"], "k": [["かた足立ち", "かた足立ちの時間をのばす。"], ["体のやわらかさ", "ストレッチを3日<ruby>続<rt>つづ<\/rt><\/ruby>けて、<ruby>変化<rt>へんか<\/rt><\/ruby>を調べる。"], ["かべキャッチボール", "<ruby>続<rt>つづ<\/rt><\/ruby>けてとれた回数をのばす。"]], "h": "記録が下がった日こそ、「何を変えてみた？」と聞いてあげてください。", "w": "いたいときや、つかれたときは休むこと。"},
+{"n": 31, "t": "すきなもの 図かん", "p": "すきなもの 図かん", "c": 3, "m": 30, "f": 0, "l": "すきなものを1つえらんで、1ページの図かんにする。", "s": ["すきなものを1つえらんで、絵をかく。", "本などで調べて、ひみつを3つ書く。", "すきな理由を書く。"], "k": [["すきな動物", "すきな動物の図かんを作る。"], ["乗り物", "すきな乗り物の図かんを作る。"], ["家族", "家族の図かんを作る。"]], "h": "「くわしいね」より「どうして？」と聞くと、話が止まらなくなります。", "w": ""},
+{"n": 32, "t": "<ruby>英語<rt>えいご<\/rt><\/ruby>で しょうかい", "p": "英語で しょうかい", "c": 3, "m": 10, "f": 0, "l": "すきなものを、<ruby>英語<rt>えいご<\/rt><\/ruby>で言って、書いてみる。", "s": ["すきなものを3つ決める。", "I like 〜. の形で書く。", "声に出して、だれかに言ってみる。"], "k": [["食べ物", "すきな食べ物を<ruby>英語<rt>えいご<\/rt><\/ruby>で言う。"], ["きらいなもの", "I don't like 〜. を使ってみる。"], ["家族に<ruby>質問<rt>しつもん<\/rt><\/ruby>", "What do you like? と聞いてみる。"]], "h": "発音は気にせず、英語で1つ返事をしてみてください。", "w": ""},
+{"n": 33, "t": "この曲の ここがすき", "p": "この曲の ここがすき", "c": 3, "m": 10, "f": 0, "l": "すきな曲を聞いて、すきなところを3つ見つける。", "s": ["曲を1つえらんで、1回聞く。", "声・リズム・<ruby>楽器<rt>がっき<\/rt><\/ruby>に気をつけて、もう一度聞く。", "すきなところを3つ書く。"], "k": [["いまはやっている曲", "はやっている曲のよさを見つける。"], ["家の人がすきな曲", "家の人がすきな曲のよさを見つける。"], ["音楽で習った曲", "習った曲のすきなところを見つける。"]], "h": "おうちの方がすきだった曲も、聞かせてあげてください。", "w": ""},
+{"n": 34, "t": "じっくり スケッチ", "p": "じっくり スケッチ", "c": 3, "m": 20, "f": 0, "l": "身近なものを1つ、かげまでよく見てかく。", "s": ["かくものを1つえらんで、明るい所におく。", "形をよく見て、うすい線でかく。", "光の向きをたしかめて、かげをつける。"], "k": [["くつ", "自分のくつをよく見てかく。"], ["<ruby>野菜<rt>やさい<\/rt><\/ruby>やくだもの", "くだものをかげまでかく。"], ["自分の手", "自分の手をよく見てかく。"]], "h": "「にてるね」より、「ここをよく見たね」がうれしい一言です。", "w": ""},
+{"n": 35, "t": "ニュースに ひとこと", "p": "ニュースに ひとこと", "c": 3, "m": 20, "f": 1, "l": "ニュースを1つえらんで、自分の考えを書く。", "s": ["気になるニュースを1つえらぶ。", "どんなニュースか、短く書く。", "自分の考えと、おうちの人の考えを書く。"], "k": [["スポーツ", "スポーツのニュースに一言書く。"], ["自分の町", "自分の町のニュースを見つける。"], ["うれしいニュース", "読んでうれしくなるニュースをさがす。"]], "h": "意見がちがっても大丈夫です。「そう思ったわけ」を聞いてあげてください。", "w": ""},
+{"n": 36, "t": "じぶんで つくる メニュー", "p": "じぶんで つくる メニュー", "c": 3, "m": 10, "f": 0, "l": "やってみたいことを、自分でメニューにする。", "s": ["やってみたいことを1つ思いうかべる。", "メニュー名と、やり方を書く。", "自分でためして、感想を書く。"], "k": [["数えてみる", "家の中の「数えたいもの」を数える。"], ["くらべてみる", "2つのものをくらべて調べる。"], ["名人に聞く", "家の「名人」に、こつを聞く。"]], "h": "自分でメニューを作れたら、もう自主学習の名人です。", "w": ""},
+{"n": 37, "t": "<ruby>小説<rt>しょうせつ<\/rt><\/ruby>を 書いてみよう", "p": "小説を 書いてみよう", "c": 4, "m": 20, "f": 0, "l": "「だれが・どこで・何にこまった？」から、お話を書く。", "s": ["だれが・どこで・何にこまったかを決める。", "会話から書き始める。", "いいところで「つづく」にする。"], "k": [["しゃべるランドセル", "ランドセルがしゃべりだすお話を書く。"], ["本にはさまった手紙", "図書室で手紙を見つけるお話を書く。"], ["いなくなったねこ", "ねこをさがすお話を書く。"]], "h": "「つづきはどうなるの？」が、いちばんのおうえんです。", "w": ""},
+{"n": 38, "t": "まんがを かいてみよう", "p": "まんがを かいてみよう", "c": 4, "m": 30, "f": 0, "l": "4コマまんがをかく。", "s": ["4つのコマの話を、先に言葉で決める。", "3コマ目で「えっ？」と思わせる。", "丸と線の人で、どんどんかく。"], "k": [["きょうのできごと", "きょうあったことを4コマにする。"], ["ことわざ", "ことわざを4コマまんがにする。"], ["理科で習ったこと", "習ったことを4コマで<ruby>説明<rt>せつめい<\/rt><\/ruby>する。"]], "h": "絵のうまさより、4コマ目のオチを楽しんでください。", "w": ""},
+{"n": 39, "t": "クイズを つくろう", "p": "クイズを つくろう", "c": 4, "m": 20, "f": 0, "l": "3つからえらぶクイズを作る。", "s": ["問題にしたいことを、教科書や本でさがす。", "正しい答えと、おしい答えを2つ考える。", "だれかに出して、感想を聞く。"], "k": [["教科書", "教科書から3問クイズを作る。"], ["自分クイズ", "自分のことをクイズにする。"], ["町クイズ", "自分の町のクイズを作る。"]], "h": "まちがえたときに、お子さんの説明を聞いてあげてください。", "w": ""},
+{"n": 40, "t": "すごろくを つくろう", "p": "すごろくを つくろう", "c": 4, "m": 30, "f": 1, "l": "自分だけのすごろくを作って遊ぶ。", "s": ["テーマを決めて、マスを20こくらいかく。", "「進む」「もどる」「休み」を入れる。", "遊んでみて、おもしろくなるように直す。"], "k": [["わが家の1日", "わが家の1日すごろくを作る。"], ["<ruby>歴史<rt>れきし<\/rt><\/ruby>や昔話", "昔話のすごろくを作る。"], ["<ruby>都道府県<rt>とどうふけん<\/rt><\/ruby>", "日本を旅するすごろくを作る。"]], "h": "1回遊んだら、「どこを直したらもっとおもしろい？」と聞いてみてください。", "w": ""}];
+const CAT=['国語','算数','理科・社会','くらし・すき','つくる'],COL=['#c2255c','#1864ab','#2b8a3e','#c2410c','#6741d9'];
+const $=i=>document.getElementById(i),KEY='saratto-jishu4-v1';
+let done={};try{done=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(done))}catch(e){}};
+let fc=-1,fm=0,pick=null,cur=null,sy=0;
+const num=n=>done[n]|0,tags=a=>`<span class="tg">${a.m}分</span>${a.f?'<span class="tg f">おうちの人と</span>':''}`;
+const list=()=>A.filter(a=>(fc<0||a.c===fc)&&(!fm||(fm===1?a.f:a.m===fm)));
+function chips(id,arr,get,set){$(id).innerHTML=arr.map(([v,t])=>`<button class="ch" data-v="${v}" aria-pressed="${get()===v}">${t}</button>`).join('');$(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;const v=+b.dataset.v;set(v);pick=null;home()}}
+function home(){
+ chips('fc',[[-1,'全部'],...CAT.map((t,i)=>[i,t])],()=>fc,v=>fc=v);
+ chips('fm',[[0,'何分でも'],[10,'10分'],[20,'20分'],[30,'30分'],[1,'おうちの人と']],()=>fm,v=>fm=v);
+ const l=pick||list();
+ $('cap').textContent=pick?'この中から、1つえらんでみよう':l.length+'このメニュー';$('all').hidden=!pick;
+ $('gr').innerHTML=l.map(a=>`<button class="cd" style="--c:${COL[a.c]}" data-n="${a.n}"><div class="rw"><i>${a.n}</i>${tags(a)}</div><b>${a.t}</b><span class="ld">${a.l}</span>${num(a.n)?`<div class="rw"><span class="tg d">やった！ ${num(a.n)}回</span></div>`:''}</button>`).join('')||'<p>あてはまるメニューがありません。時間か教科をかえてみてください。</p>';
+ $('cnt').textContent=A.filter(a=>num(a.n)).length+' / 40こ';
+}
+function draw(n){let g='';for(let x=0;x<=15;x++)g+=`M${x*10} 0V220`;for(let y=0;y<=22;y++)g+=`M0 ${y*10}H150`;
+ return `<svg viewBox="-4 -4 160 228" role="img" aria-label="ノートの見本"><path d="${g}" stroke="#a9d3ea" stroke-width=".25" fill="none"/><g font-weight="500" text-anchor="middle" fill="#333">${(window.MIHON||{})[n]||''}</g></svg>`}
+function cnt(){const c=num(cur.n);$('dc').textContent=c?c+'回':'';$('ud').hidden=!c;$('dn').textContent=c?'もう1回 やった！':'やった！'}
+function show(v){$('home').hidden=v!=='home';$('det').hidden=v!=='det';$('hom').hidden=v!=='hom';$('back').hidden=v==='home';$('ttl').hidden=v!=='home';}
+function open_(n){
+ cur=A.find(a=>a.n===n);const a=cur;$('det').style.setProperty('--c',COL[a.c]);
+ $('dt').innerHTML=`<em>${a.n}</em>${a.t}`;$('dg').innerHTML=`<span class="tg">${CAT[a.c]}</span>`+tags(a);$('dl').innerHTML=a.l;$('dw').hidden=!a.w;$('dw').innerHTML=a.w;
+ $('ds').innerHTML=a.s.map(s=>`<li><span>${s}</span></li>`).join('');
+ $('dk').innerHTML=a.k.map((k,i)=>`<button data-i="${i}" aria-pressed="false">${k[0]}</button>`).join('');$('dm').hidden=true;
+ $('dh').textContent=a.h;$('fg').innerHTML=draw(n);cnt();show('det');scrollTo(0,0);
+}
+$('dk').onclick=e=>{const b=e.target.closest('button');if(!b)return;for(const x of $('dk').children)x.setAttribute('aria-pressed',x===b);$('dm').hidden=false;$('dm').innerHTML='<b>めあて（ノートに書こう）</b>'+cur.k[b.dataset.i][1]};
+$('dn').onclick=()=>{done[cur.n]=num(cur.n)+1;save();cnt();home();$('dn').classList.remove('pop');void $('dn').offsetWidth;$('dn').classList.add('pop')};
+$('ud').onclick=()=>{done[cur.n]=num(cur.n)-1;if(done[cur.n]<1)delete done[cur.n];save();cnt();home()};
+$('gr').onclick=e=>{const b=e.target.closest('.cd');if(b){sy=scrollY;location.hash='m'+b.dataset.n}};
+$('omk').onclick=()=>{let l=list().map(a=>[num(a.n)*.4+Math.random(),a]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);pick=l.slice(0,3);home();$('cap').scrollIntoView({block:'center'})};
+$('all').onclick=()=>{pick=null;home()};
+$('oh').onclick=()=>{sy=scrollY;location.hash='ouchi'};
+$('back').onclick=()=>{location.hash='menu'};
+if(window.top===window){$('pr').hidden=false;$('pr').onclick=()=>print()}
+function route(){const h=location.hash.slice(1),m=/^m(\d+)$/.exec(h);
+ if(m&&A.some(a=>a.n===+m[1]))open_(+m[1]);else if(h==='ouchi'){show('hom');scrollTo(0,0)}else{home();show('home');scrollTo(0,sy)}}
+addEventListener('hashchange',route);home();route();
+}
+</script>
+</body>
+</html>
