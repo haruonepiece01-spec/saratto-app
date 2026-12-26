@@ -1428,6 +1428,12 @@ var APPS = DATA.apps || [];
     var s = STORIES.filter(function(x){ return x.app === id; })[0]; if (!s) return "";
     return '<button type="button" class="whybtn" data-id="' + id + '"><img src="' + s.img[0] + '" alt=""><span><b>このアプリができたわけ</b><small>' + s.btn + 'へ</small></span><i>›</i></button>';
   };
+  // ?app= のリンクで、先に説明画面が開いていたときも、ボタンを足す
+  STORIES.forEach(function(st){
+    if ($("modal").classList.contains("open") && $("mBody").querySelector('[data-app="' + st.app + '"]') && !$("mBody").querySelector(".whybtn")) {
+      var h = $("mBody").querySelector("h4"); if (h) h.insertAdjacentHTML("beforebegin", window.whyHtml(st.app));
+    }
+  });
   var from = null;
   function openStory(i){
     cur = i; idx = 0; from = document.activeElement; render();
