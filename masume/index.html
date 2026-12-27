@@ -2,12 +2,12 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8">
-<title>さらっとマス目</title>
+<title>さらっとノート大量印刷</title>
 <meta name="claude:search" content="小学生の市販ノートと同じマス目の紙をつくり、実寸のPDFに書き出す先生用のページ。算数・国語・漢字・方眼・作文・連絡帳・横の線の7つの分類と、お休みした子にわたす連絡カードの枠から見本の絵で選び、B5かA4、リーダー、切り取り線、日付と名前の欄を変えられる。白地に緑の画面。方眼紙メーカー、ノート用紙ジェネレーター、graph paper generator。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="小学校のノートと同じマス目の紙を、実寸のPDFにできる先生用のページ。算数・国語・漢字・方眼など。切り取り線つき。お休みした子にわたす連絡の用紙も印刷できます。">
+<meta name="description" content="小学校のノートと同じマス目の紙を、実寸のPDFにして、まとめて印刷できる先生用のページ。算数・国語・漢字・方眼など。切り取り線つき。お休みした子にわたす連絡の用紙も印刷できます。">
 <link rel="canonical" href="https://saratto-app.com/masume/">
-<meta property="og:title" content="さらっとマス目｜ノートと同じ紙をPDFに"><meta property="og:description" content="小学校のノートと同じマス目の紙を、実寸のPDFにできる先生用のページ。算数・国語・漢字・方眼など。切り取り線つき。お休みした子にわたす連絡の用紙も印刷できます。">
+<meta property="og:title" content="さらっとノート大量印刷｜ノートと同じマス目の紙をPDFに"><meta property="og:description" content="小学校のノートと同じマス目の紙を、実寸のPDFにして、まとめて印刷できる先生用のページ。算数・国語・漢字・方眼など。切り取り線つき。お休みした子にわたす連絡の用紙も印刷できます。">
 <meta property="og:site_name" content="さらっとアプリ"><meta property="og:image" content="https://saratto-app.com/brand/og.png"><meta property="og:url" content="https://saratto-app.com/masume/"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../brand/icon-180.png"><link rel="apple-touch-icon" href="../brand/icon-180.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
@@ -33,7 +33,7 @@ main{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:au
 #info{margin:6px 0 0;font-size:14px;font-weight:700;line-height:1.4}
 @media(min-width:860px){main{grid-template-columns:minmax(0,1fr) minmax(0,460px)}#view{height:calc(100vh - 76px);padding:28px;display:flex;flex-direction:column}#paper{height:auto;flex:1;min-height:0}#info{font-size:16px;margin-top:14px}}
 </style>
-<header><h1>さらっとマス目</h1><p>ノートと同じマス目の紙を、PDFでさっと</p></header>
+<header><h1>さらっとノート大量印刷</h1><p>ノートと同じマス目の紙を、PDFにしてまとめて印刷</p></header>
 <main>
 <div id="view"><button id="paper" type="button" aria-label="見本を大きく見る"></button><p id="info" aria-live="polite"></p></div>
 <style>
@@ -335,7 +335,7 @@ function draw(){
  $('pdf').disabled=none;$('pdf').textContent=`${paperName()}のPDFにする`;
  $('upnote').textContent=S.up==2?`${BIG[S.paper]}の紙に${S.paper}を2面。印刷する枚数が半分になります。`:'';
  const five=g&&S.ruby==='t'?1:5,len=+((g&&N.mh||N.mm)*five/10).toFixed(2);
- $('tip').textContent=`用紙は${paperName()}、倍率は「100%」か「実際のサイズ」で印刷してください。「用紙に合わせる」だとマスが小さくなります。1枚目で${g?`たてに${five}マス`:'線の間5こぶん'}をはかり、${len}cmなら正しい大きさです。`;
+ $('tip').textContent=`用紙は${paperName()}、倍率は「100%」か「実際のサイズ」で印刷してください。「用紙に合わせる」だとマスが小さくなります。たくさん刷る前に1枚だけ刷って、${g?`たてに${five}マス`:'線の間5こぶん'}をはかり、${len}cmなら正しい大きさです。`;
  if(fm)$('tip').textContent=`用紙は${paperName()}です。100人分なら、印刷の画面で部数を${S.up==2?50:100}にしてください。線がうすいときは「線の色とこさ」で黒や太い線にできます。`;
 }
 function set(o){S={...S,...o};$('msg').textContent='';save();draw()}
@@ -404,7 +404,7 @@ $('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 let dl=null;
 if(window.claude?.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
 $('pdf').onclick=async()=>{
- const file=S.kind==='form'?`お休み連絡_${paperName()}_${ITEM[S.id].name}.pdf`:`マス目_${paperName()}_${S.kind==='note'?ITEM[S.id].full.replace(' ＝つき','イコールつき'):S.mm+'mm'}.pdf`,blob=makePDF(last);
+ const file=S.kind==='form'?`お休み連絡_${paperName()}_${ITEM[S.id].name}.pdf`:`ノート_${paperName()}_${S.kind==='note'?ITEM[S.id].full.replace(' ＝つき','イコールつき'):S.mm+'mm'}.pdf`,blob=makePDF(last);
  try{
   if(window.claude?.use){
    if(!dl){$('msg').textContent='この画面ではPDFを保存できません。少し待って、もう一度おしてください。';return}
