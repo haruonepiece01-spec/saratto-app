@@ -381,6 +381,17 @@
   .tkl i{font-style:normal;font-size:12px;font-weight:800;text-align:center;border-radius:999px;padding:3px 0;background:var(--pale);color:var(--green-d)}.tkl i.re{background:#fff3c4;color:#6b5200}
   .tkl b{display:block;font-size:15px;line-height:1.4}.tkl span{display:block;font-size:12.5px;color:var(--sub);line-height:1.5}.tkl em{font-style:normal;color:var(--sub)}
   .tkn{font-size:11.5px;color:var(--sub);margin:6px 0 0}
+  .tk{background:var(--green);border-color:var(--green);scroll-margin-top:76px}
+  .tk h2,.tk h2 small,.tk .tkn{color:#fff}
+  .tkg button{border-color:#fff}
+  .tkg button[aria-pressed="true"]{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+  .tkl{background:#fff;border-radius:12px;padding:2px 12px}
+  .tkjump{display:flex;align-items:center;justify-content:center;gap:4px;width:fit-content;max-width:100%;margin:18px auto 0;padding:12px 22px;border:0;border-radius:999px;background:var(--green);color:#fff;font:inherit;font-size:16px;font-weight:800;line-height:1.3;cursor:pointer;box-shadow:0 6px 18px rgba(30,138,94,.32)}
+  .tkjump[hidden]{display:none}
+  .tkjump b{font-size:20px;font-weight:900;color:var(--yellow)}
+  .tkjump i{font-style:normal;margin-left:6px}
+  .tkjump:hover{background:var(--green-d)}
+  .tkjump:focus-visible,.tkg button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
   @media(min-width:760px){.tkl{display:grid;grid-template-columns:repeat(3,1fr);gap:0 18px}.tkl li+li{border-top:0}}
   .waynote{font-size:13px;color:var(--sub);margin:10px 0 14px;text-align:center}
   .oldlink{margin:8px 2px 0;font-size:12px;text-align:right}
@@ -616,6 +627,7 @@
     <div class="wrap reveal">
       <h1 class="brand"><span class="bw"><span class="sw">さらっと</span><span>アプリ</span></span></h1>
       <p class="catch">教室の「あと5分」を、さらっと学びに。</p>
+      <button type="button" class="tkjump" id="tkJump" hidden><b>3学期</b><span>に使えるアプリを見る</span><i>↓</i></button>
       <a class="me" id="meLink" href="#">
         <span class="me-av"><img src="https://pbs.twimg.com/profile_images/1784517801811857408/uzJzJlNR_200x200.jpg" alt="" onerror="this.replaceWith('ひ')"></span>
         <span class="me-name"><small>現役の小学校教員がつくっています</small><b>ひろき</b></span>
@@ -922,10 +934,10 @@ var APPS = DATA.apps || [];
   var TOKUSHU = { from:"2026-12-20", to:"2027-03-31", list:{
     "1年":[["ookinakazu","1月ごろ","「大きいかず」の単元に"],["tokei","1〜2月","「なんじなんぷん」の単元に"]],
     "2年":[["kazu1000","1〜2月","4けたの数、1000より大きい数に"],["hako","3学期","「はこの形」の単元に"]],
-    "3年":[["shosu3","1月ごろ","2学期に終わったら、復習に"],["shikaku","3学期","2学期に終わったら、復習に"],["kake21","復習に","2けた×2けたの筆算に入る前に"]],
-    "4年":[["jishu4","冬休みにも","自主学習のネタに困ったときに"],["shosu4","復習に","筆算を、方眼にかいて練習"],["todofuken","復習に","47都道府県を、漢字で書けるまで"],["bunsho4","復習に","どの式になるかを、図で考える"],["suukan","復習に","毎日3分、数の大きさの感覚を"]],
+    "3年":[["shosu3","1月ごろ","2学期に終わったら、復習に"],["shikaku","3学期","2学期に終わったら、復習に"],["kake21","復習に","2けた×2けたの筆算に入る前に"],["kotaeru","復習に","聞かれたことに、正しく答える"]],
+    "4年":[["jishu4","冬休みにも","自主学習のネタに困ったときに"],["shosu4","復習に","筆算を、方眼にかいて練習"],["todofuken","復習に","47都道府県を、漢字で書けるまで"],["bunsho4","復習に","どの式になるかを、図で考える"],["suukan","復習に","毎日3分、数の大きさの感覚を"],["kotaeru","復習に","聞かれたことに、正しく答える"]],
     "5年":[["bunsho4","復習に","割合の土台になる「倍」の問題も"],["suukan","復習に","見積もりや、10倍・100倍を"],["kotaeru","復習に","聞かれたことに、正しく答える"]],
-    "6年":[["denki","2月ごろ","もう終わっていたら、復習に"],["rekishi","復習に","縄文から現代までの総まとめ"],["tsuki","復習に","月の形が変わるわけを3Dで"]]
+    "6年":[["denki","2月ごろ","もう終わっていたら、復習に"],["rekishi","復習に","縄文から現代までの総まとめ"],["tsuki","復習に","月の形が変わるわけを3Dで"],["bunsho4","復習に","どの式になるかを、図で考える"],["kotaeru","復習に","聞かれたことに、正しく答える"]]
   }};
   (function(){
     var now = new Date(), iso = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
@@ -938,7 +950,8 @@ var APPS = DATA.apps || [];
         return '<li><button type="button" data-id="' + esc(t[0]) + '"><i' + (t[1] === "復習に" ? ' class="re"' : '') + '>' + esc(t[1]) + '</i><div><b>' + esc(a.name) + '</b><span>' + esc(t[2]) + '</span></div><em>›</em></button></li>';
       }).join("");
     }
-    pick(gs[0]); $("tk").hidden = false;
+    pick(gs[0]); $("tk").hidden = false; $("tkJump").hidden = false;
+    $("tkJump").addEventListener("click", function(){ $("tk").scrollIntoView({behavior:"smooth", block:"start"}); });
     $("tkG").addEventListener("click", function(e){ var b = e.target.closest("[data-g]"); if (b) { var g = b.getAttribute("data-g"); pick(g); $("tkG").querySelector('[data-g="' + g + '"]').focus({ preventScroll: true }); } });
     $("tkL").addEventListener("click", function(e){ var b = e.target.closest("[data-id]"); if (b) open(b.getAttribute("data-id")); });
   })();
