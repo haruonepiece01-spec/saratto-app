@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>さらっと拡大印刷＆ノート</title>
+<meta name="claude:search" content="PDFや写真を大きくのばし、A3・B4・A4の紙に分けて印刷できるPDFをつくる先生用のページ。黒板の絵に貼った大きさを見ながら、1枚から16枚までの枚数を選ぶ。切る線、のりしろ、紙の番号つき。もう一つの使い方では、B5ノートに貼る大きさを見本で決め、同じ資料を人数分ならべて切る線つきのPDFにする。白地に緑の画面。ポスター印刷、分割印刷、拡大コピー、poster print、tile printing、縮小コピー、割り付け印刷。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="資料や写真を大きくのばして、A3などの紙に分けて印刷できるPDFにする先生用のページ。黒板に貼った大きさを見ながら枚数を選べます。B5ノートに貼る大きさで、人数分ならべることもできます。">
+<link rel="canonical" href="https://saratto-app.com/kakudai/">
+<meta property="og:title" content="さらっと拡大印刷＆ノート｜黒板用に大きく、ノート用に人数分"><meta property="og:description" content="資料や写真を大きくのばして、A3などの紙に分けて印刷できるPDFにする先生用のページ。黒板に貼った大きさを見ながら枚数を選べます。B5ノートに貼る大きさで、人数分ならべることもできます。">
+<meta property="og:site_name" content="さらっとアプリ"><meta property="og:image" content="https://saratto-app.com/brand/og.png"><meta property="og:url" content="https://saratto-app.com/kakudai/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../brand/icon-180.png"><link rel="apple-touch-icon" href="../brand/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#1d3329;--sub:#51685c;--g:#1f8a5b;--gd:#14643f;--pale:#e6f4ec;--line:#c5dccf;--desk:#f3ead6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f0a81c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--g);color:#fff;padding:12px max(16px,3vw)}
+h1{margin:0;font-size:24px;font-weight:900;line-height:1.2}
+header p{margin:2px 0 0;font-size:14px}
+#mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px max(16px,3vw);background:var(--g)}
+#mode button{min-height:52px;border:2px solid #fff;border-radius:14px;background:transparent;color:#fff;font-weight:900;font-size:clamp(15px,4.4vw,19px);line-height:1.25}
+#mode small{display:block;font-size:13px;font-weight:700}
+#mode button[aria-pressed=true]{background:#fff;color:var(--gd)}
+main{display:grid;grid-template-columns:minmax(0,1fr);max-width:1240px;margin:auto}
+#view{position:sticky;top:0;z-index:2;background:var(--desk);padding:8px 8px 10px;text-align:center}
+#board svg{display:block;width:100%;max-height:34vh}
+#pair{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:end}
+#pair figure{margin:0;font-size:14px;font-weight:700}#pair svg{height:30vh}
+#hint{margin:4px 0 0;font-size:13px;line-height:1.3;color:#6b5a35}
+.mv{cursor:grab;touch-action:none;outline-offset:4px}.mv.on{cursor:grabbing}
+#info{text-wrap:balance;margin:6px 0 0;font-size:16px;font-weight:900;line-height:1.35}
+#warn{margin:2px 0 0;font-size:14px;font-weight:700;color:#a33a12;line-height:1.4}
+#warn:empty{display:none}
+@media(min-width:900px){main{grid-template-columns:minmax(0,1fr) minmax(0,440px)}#view{height:calc(100vh - 236px);min-height:380px;padding:16px 24px;display:flex;flex-direction:column;justify-content:center}#board svg{max-height:calc(100vh - 350px)}#pair svg{height:calc(100vh - 380px)}#info{font-size:22px;margin-top:16px}#warn{font-size:16px}}
+</style>
+<header><h1>さらっと拡大印刷＆ノート</h1><p>資料を入れるだけで、印刷用のPDFに</p></header>
+<nav id="mode" data-k="mode" aria-label="使い方をえらぶ"></nav>
+<main>
+<div id="view"><div id="board"></div><p id="hint">資料は、指やマウスで動かせます</p><p id="info" aria-live="polite"></p><p id="warn" role="status"></p></div>
+<style>
+#set{padding:4px max(16px,3vw) 130px}
+section{padding:16px 0;border-bottom:1px solid var(--line)}
+h2{margin:0 0 8px;font-size:18px;font-weight:900}
+h3{margin:14px 0 6px;font-size:15px;font-weight:700;color:var(--sub)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.row button,.btn{min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:700}
+.row button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}
+.row button:disabled{opacity:.4}
+.note{margin:8px 0 0;font-size:14px;color:var(--sub)}
+#drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:96px;padding:12px;border:2.5px dashed var(--g);border-radius:16px;background:var(--pale);text-align:center;cursor:pointer;position:relative}
+#drop.on{background:#cfe8da}
+#drop b{font-size:19px;font-weight:900;color:var(--gd)}#drop span{font-size:14px;overflow-wrap:anywhere}
+#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+#drop:focus-within{outline:3px solid #f0a81c;outline-offset:2px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.cards button{border:2px solid var(--line);border-radius:14px;background:#fff;padding:8px 4px;display:flex;flex-direction:column;align-items:center;line-height:1.3}
+.cards button[aria-pressed=true]{border-color:var(--g);background:var(--pale);box-shadow:inset 0 0 0 1px var(--g)}
+.cards svg{width:84px;height:66px;margin-bottom:4px;max-width:100%}
+.cards b{font-size:20px;font-weight:900}.cards span{font-size:13px;font-weight:700}.cards i{font-style:normal;font-size:13px;color:var(--gd);font-weight:900}
+.step{display:inline-flex;align-items:center;gap:6px}
+.row .step button{width:44px;padding:0;font-size:22px;line-height:1}
+input[type=number]{width:92px;min-height:46px;border:1.5px solid var(--line);border-radius:12px;text-align:center;font-size:20px;font-weight:900;background:#fff}
+.step output{min-width:64px;text-align:center;font-size:19px;font-weight:900}
+summary{min-height:44px;font-weight:900;cursor:pointer;padding-top:10px}
+#sheets{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 10px}
+#sheets figure{flex:none;margin:0;text-align:center;font-size:14px;font-weight:700}
+#sheets svg{display:block;height:130px;background:#fff;box-shadow:0 1px 6px #14643f66;margin-bottom:4px}
+ol{margin:8px 0 0;padding-left:1.4em}
+#bar{position:fixed;z-index:3;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px max(16px,3vw) calc(10px + env(safe-area-inset-bottom,0px))}
+#bar>div{max-width:1240px;margin:auto;display:flex;flex-direction:column;align-items:flex-end;gap:4px}
+#outs{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:408px}
+#outs button{min-height:58px;padding:4px 6px;border:2.5px solid var(--gd);border-radius:18px;background:#fff;color:var(--gd);font-size:17px;font-weight:900;line-height:1.25}
+#outs #pdf{background:var(--gd);color:#fff}#outs small{display:block;font-size:13px;font-weight:700}
+#outs button:disabled{opacity:.6}
+#msg{margin:0;font-size:14px;width:100%;max-width:408px;text-align:center}#msg:empty{display:none}
+dialog{width:min(96vw,900px);max-width:none;max-height:94vh;border:0;border-radius:14px;padding:14px;color:var(--ink)}
+dialog::backdrop{background:#14322499}
+dialog p{margin:0 0 8px;font-weight:700}
+#crop{position:relative;width:fit-content;margin:0 auto 12px;touch-action:none;cursor:crosshair;overflow:hidden;border:1px solid var(--line);user-select:none;-webkit-user-select:none}
+#crop img{display:block;max-width:100%;max-height:66vh;pointer-events:none}
+#sel{position:absolute;border:3px solid #e2601c;box-shadow:0 0 0 2000px #0b2a1d88;pointer-events:none}
+</style>
+<div id="set">
+<section><h2>資料を入れる</h2>
+<label id="drop"><b>PDFか写真をえらぶ</b><span id="fname">いまは見本が入っています</span><input type="file" id="file" accept="application/pdf,.pdf,image/png,image/jpeg,image/webp,image/gif"></label>
+<p class="note">ワードや一太郎は、先に「PDFで保存」してから入れてください。入れた資料が外に送られることはありません。</p>
+<div class="row" id="pages" style="margin-top:10px" hidden><span class="step"><button type="button" id="pprev" aria-label="前のページ">‹</button><output id="pno"></output><button type="button" id="pnext" aria-label="次のページ">›</button></span></div>
+<h3>使うところ</h3>
+<div class="row"><button type="button" id="cAll">ぜんぶ</button><button type="button" id="cTrim">白いふちをけずる</button><button type="button" id="cSel">一部をかこむ</button><button type="button" id="rot">90°回す</button></div></section>
+
+<div data-m="note">
+<section><h2>ノートに貼る大きさ</h2><div id="ncards" class="cards"></div>
+<h3>横の長さをこまかく</h3><div class="row"><span class="step" data-s="nw"></span></div></section>
+<section><h2><label for="ncls">人数</label></h2><div class="row"><button type="button" data-p="-1" aria-label="1人へらす">−</button><input type="number" id="ncls" min="1" max="300" inputmode="numeric"><button type="button" data-p="1" aria-label="1人ふやす">＋</button><span>人分</span></div>
+<h3>印刷する紙</h3><div class="row" data-k="npaper"></div>
+<p class="note">黒板用と同じ紙にすると、「両方まとめて」が紙を入れかえずに1回で印刷できます。</p>
+<h3>ノート用だけのときのPDF</h3><div class="row" data-k="nall"></div></section>
+<section style="border:0"><h2>印刷するとき</h2><ol id="nhow"></ol></section></div>
+<div data-m="board">
+<section><h2>大きさをえらぶ</h2><div class="row" data-k="paper" style="margin-bottom:10px"></div>
+<div id="cards" class="cards"></div>
+<details id="own"><summary>枚数を自分できめる</summary>
+<h3>横の枚数</h3><div class="row"><span class="step" data-s="c"></span></div>
+<h3>たての枚数</h3><div class="row"><span class="step" data-s="r"></span></div>
+<h3>紙の向き</h3><div class="row" data-k="land"></div></details></section>
+
+<section><h2>つなぎ方</h2><div class="row" data-k="join"></div><p class="note" id="jnote"></p>
+<h3>黒板の横はば</h3><div class="row" data-k="board"></div></section>
+
+<section style="border:0"><h2>印刷される紙</h2><div id="sheets" tabindex="0" aria-label="印刷される紙の一覧"></div>
+<ol id="how"></ol></section></div>
+<p class="note" style="margin-top:28px">つくった人：ひろき　<a href="https://saratto-app.com/" style="color:var(--gd);font-weight:700">さらっとアプリの一覧へ</a><br>入れた資料は、この端末の中だけで使われます。</p>
+</div>
+</main>
+<div id="bar"><div><p id="msg" role="status"></p><div id="outs"><button type="button" id="pdf">PDFにする</button><button type="button" id="both"></button></div></div></div>
+<dialog id="dlg" aria-label="使うところをかこむ"><p>使いたいところを、ななめになぞってかこんでください。</p><div id="crop"><img id="cimg" alt="入れた資料"><div id="sel" hidden></div></div><div class="row"><button type="button" id="cOk" disabled>ここを使う</button><button type="button" id="cNo">やめる</button></div></dialog>
+
+<script>
+{
+const $=i=>document.getElementById(i), all=q=>[...document.querySelectorAll(q)];
+const KEY='saratto-kakudai-v1', PAPER={A3:[297,420],B4:[257,364],A4:[210,297],B5:[182,257]};
+// B5ノート(市販の寸法)と、貼る大きさのわく(mm)
+const NOTE=[179,252],BOX=[['full','ページいっぱい',168,240],['half','半分',165,118],['third','3分の1',165,78],['quarter','4分の1',80,118]];
+const M=6; // 印刷機が刷れない紙のふち(mm)
+const NAMED=[['A3',297,420],['A2',420,594],['A1',594,841],['A0',841,1189],['B3',364,514],['B2',514,728],['B1',728,1028]];
+const BASE={paper:'A3',join:'lap',board:360,n:4,own:0,c:2,r:2,land:0,mode:'board',npaper:'A4',ncls:30,nall:1,nbox:'half',nw:0};
+const OPT={mode:[['board','黒板にはる<small>大きくのばす</small>'],['note','ノートにはる<small>人数分ならべる</small>']],npaper:[['A4','A4'],['B4','B4'],['A3','A3'],['B5','B5']],nall:[[1,'人数分のページ'],[0,'1ページだけ']],paper:[['A3','A3の紙'],['B4','B4の紙'],['A4','A4の紙']],land:[[0,'たて'],[1,'よこ']],join:[['lap','のりしろで重ねる'],['butt','ぴったり合わせる']],board:[[360,'3.6m（教室）'],[270,'2.7m'],[180,'1.8m']]};
+let S={...BASE};
+try{S={...S,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+for(const k in OPT)if(!OPT[k].some(o=>o[0]===S[k]))S[k]=BASE[k];
+S.ncls=Math.max(1,Math.min(300,Math.round(+S.ncls)||30));if(!BOX.some(b=>b[0]===S.nbox))S.nbox='half';
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+/* src: いま表示しているページ。w,h=向きを直したあとの大きさ、url=見本の絵、crop=使うところ(0〜1) */
+let src=null, doc=null, L=null, busy=0, job=0;
+
+/* ---- 部品の読みこみ ---- */
+const libs={};
+const lib=u=>libs[u]||(libs[u]=new Promise((ok,ng)=>{const s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=()=>{delete libs[u];s.remove();ng(new Error('lib'))};document.head.append(s)}));
+async function pdfjs(){await Promise.all([lib('lib/pdf.min.js'),lib('lib/cmaps.js').catch(()=>{})]);pdfjsLib.GlobalWorkerOptions.workerSrc='lib/pdf.worker.min.js';return pdfjsLib}
+const pdflib=()=>lib('lib/pdf-lib.min.js').then(()=>PDFLib);
+class CMaps{async fetch({name}){const b=window.JCMAPS?.[name];if(!b)throw new Error('cmap '+name);return{cMapData:Uint8Array.from(atob(b),c=>c.charCodeAt(0)),compressionType:1}}}
+
+/* ---- 資料を開く ---- */
+const canvas=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));const x=c.getContext('2d',{willReadFrequently:true});x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);return[c,x]};
+const blobOf=(c,t='image/jpeg',q=.93)=>new Promise((ok,ng)=>c.toBlob(b=>b?ok(b):ng(new Error('blob')),t,q));
+function turn(im,w,h,rot){const q=rot%180!==0,[c,x]=canvas(q?h:w,q?w:h);x.translate(c.width/2,c.height/2);x.rotate(rot*Math.PI/180);x.drawImage(im,-w/2,-h/2,w,h);return c}
+const fitK=(w,h,side,area)=>Math.min(side/Math.max(w,h),Math.sqrt(area/(w*h)));
+
+async function openFile(f){
+ if(!f)return;const me=++job;
+ const pdf=f.type==='application/pdf'||/\.pdf$/i.test(f.name), img=/^image\//.test(f.type);
+ if(!pdf&&!img)return say(/\.(docx?|jtdc?|jtd|xlsx?|pptx?)$/i.test(f.name)?'このファイルは、先に「PDFで保存」してから入れてください。':'PDFか写真を入れてください。');
+ say('読みこんでいます…');wait(1);
+ try{
+  let d;
+  if(pdf){
+   const data=new Uint8Array(await f.arrayBuffer()),P=await pdfjs();
+   const pj=await P.getDocument({data:data.slice(),isEvalSupported:false,useWorkerFetch:false,cMapUrl:'x/',cMapPacked:true,CMapReaderFactory:CMaps}).promise;
+   d={kind:'pdf',name:f.name,data,pj,pages:pj.numPages,page:1,rot:0};
+  }else{
+   const u=URL.createObjectURL(f),im=new Image();im.src=u;await im.decode().catch(()=>new Promise((ok,ng)=>{if(im.complete&&im.naturalWidth)ok();else{im.onload=ok;im.onerror=ng}}));
+   const w=im.naturalWidth,h=im.naturalHeight,k=Math.min(1,fitK(w,h,6000,16e6)),[c,x]=canvas(w*k,h*k);x.drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);
+   d={kind:'img',name:f.name,im:c,pages:1,page:1,rot:0};
+  }
+  if(me!==job)return;
+  doc?.pj?.destroy?.();doc=d;await show();$('fname').textContent=f.name+'（おすと入れかえ）';say('');
+ }catch(e){console.error(e);if(me===job)say(e?.name==='PasswordException'?'パスワードつきのPDFは開けません。':e?.message==='lib'?'部品を読みこめませんでした。ネットのつながりを確かめてください。':'この資料は開けませんでした。別の形（PDFや写真）でためしてください。')}
+ finally{wait(-1)}
+}
+/* いまのページの見本をつくる */
+async function show(crop){
+ const d=doc,me=++show.id;let c,w,h,pg;
+ if(d.kind==='pdf'){
+  pg=await d.pj.getPage(d.page);const rot=(pg.rotate+d.rot)%360,v1=pg.getViewport({scale:1,rotation:rot});w=v1.width;h=v1.height;
+  const v=pg.getViewport({scale:fitK(w,h,1800,3e6),rotation:rot});let x;[c,x]=canvas(v.width,v.height);await pg.render({canvasContext:x,viewport:v}).promise;
+ }else{const q=d.rot%180!==0;w=q?d.im.height:d.im.width;h=q?d.im.width:d.im.height;const k=Math.min(1,fitK(w,h,1800,3e6));c=turn(d.im,d.im.width*k,d.im.height*k,d.rot)}
+ const url=URL.createObjectURL(await blobOf(c,'image/jpeg',.88));
+ if(me!==show.id||d!==doc)return URL.revokeObjectURL(url);
+ if(src)URL.revokeObjectURL(src.url);
+ src={w,h,c,url,pg,crop:crop||[0,0,1,1],mode:'all'};draw();
+}
+show.id=0;
+/* 白いふちを見つける */
+function trim(){
+ const{c}=src,W=c.width,H=c.height,p=c.getContext('2d').getImageData(0,0,W,H).data,rows=new Uint32Array(H),cols=new Uint32Array(W);
+ for(let y=0,i=0;y<H;y++)for(let x=0;x<W;x++,i+=4)if(p[i]<236||p[i+1]<236||p[i+2]<236){rows[y]++;cols[x]++}
+ const a=q=>{let s=0,e=q.length-1;while(s<e&&q[s]<2)s++;while(e>s&&q[e]<2)e--;return[s,e+1]};
+ const[y0,y1]=a(rows),[x0,x1]=a(cols);if(x1-x0<8||y1-y0<8)return null;
+ const g=Math.max(W,H)*.012,l=Math.max(0,x0-g),t=Math.max(0,y0-g),r=Math.min(W,x1+g),b=Math.min(H,y1+g);
+ return[l/W,t/H,(r-l)/W,(b-t)/H];
+}
+
+/* ---- 紙のわりつけ（単位はmm） ---- */
+function lay(c,r,land){
+ let[W,H]=PAPER[S.paper];if(land)[W,H]=[H,W];
+ const o=S.join==='lap'?10:0,pw=W-M*2,ph=H-M*2,PW=c*pw-(c-1)*o,PH=r*ph-(r-1)*o;
+ const[cx,cy,cw,ch]=src.crop,w=src.w*cw,h=src.h*ch,k=Math.min(PW/w,PH/h);
+ return{c,r,land,W,H,o,pw,ph,PW,PH,k,x:(PW-w*k)/2,y:(PH-h*k)/2,w:w*k,h:h*k,X0:(PW-w*k)/2-cx*src.w*k,Y0:(PH-h*k)/2-cy*src.h*k,TW:PW+M*2,TH:PH+M*2,n:c*r};
+}
+function best(n){let b;for(let c=1;c<=n;c++)if(n%c===0)for(const l of[0,1]){const t=lay(c,n/c,l);if(!b||t.k>b.k*1.001)b=t}return b}
+const blay=ch=>S.own?lay(S.c,S.r,S.land):ch.reduce((a,b)=>Math.abs(b.n-S.n)<Math.abs(a.n-S.n)?b:a);
+function choices(){const a=[];for(const n of[1,2,3,4,5,6,8,9,12,16]){const t=best(n);if(!a.length||t.k>a[a.length-1].k*1.1)a.push(t)}return a}
+const nameOf=t=>{let[a,b]=PAPER[S.paper];if(t.land)[a,b]=[b,a];const W=a*t.c,H=b*t.r,s=Math.min(W,H),l=Math.max(W,H);return NAMED.find(z=>Math.abs(z[1]-s)<6&&Math.abs(z[2]-l)<6)?.[0]};
+const cm=v=>Math.round(v/10);
+
+/* 資料の絵を、のばした位置に置く */
+const pic=(t,ox,oy)=>`<svg x="${ox+t.x}" y="${oy+t.y}" width="${t.w}" height="${t.h}" viewBox="${src.crop[0]*src.w} ${src.crop[1]*src.h} ${src.crop[2]*src.w} ${src.crop[3]*src.h}" preserveAspectRatio="none"><image href="${src.url}" width="${src.w}" height="${src.h}" preserveAspectRatio="none"/></svg>`;
+const seams=t=>{let d='';for(let i=1;i<t.c;i++)d+=`M${M+i*(t.pw-t.o)} 0V${t.TH}`;for(let j=1;j<t.r;j++)d+=`M0 ${M+j*(t.ph-t.o)}H${t.TW}`;return d};
+
+/* 見本の中で資料を動かす。印刷には関係しない。at=はじめの位置からのずれ(mm)。pad=つかみやすくする見えないふち */
+const at={board:[0,0],note:[0,0]};let mv=null;
+const near=(v,a,b)=>Math.max(a,Math.min(b,v));
+function moveTo(x,y){const r=mv.lim,X=near(x,r[0],r[1]),Y=near(y,r[2],r[3]);at[mv.key]=[X-mv.x,Y-mv.y];return`translate(${X} ${Y})`}
+function mover(key,x,y,lim,w,h,pad){mv={key,x,y,lim};return`<g class="mv" tabindex="0" role="img" aria-label="貼る資料。矢印キーでも動かせます" transform="${moveTo(x+at[key][0],y+at[key][1])}"><rect x="${-pad}" y="${-pad}" width="${w+pad*2}" height="${h+pad*2}" fill="transparent"/>`}
+{let d=null;const el=$('board'),pt=e=>{const g=el.querySelector('.mv').ownerSVGElement,q=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());return[q.x,q.y]},now=()=>[mv.x+at[mv.key][0],mv.y+at[mv.key][1]];
+ el.addEventListener('pointerdown',e=>{const g=e.target.closest('.mv');if(!g||e.button)return;const p=pt(e),n=now();d={g,id:e.pointerId,x:n[0]-p[0],y:n[1]-p[1]};g.setPointerCapture(e.pointerId);g.classList.add('on');e.preventDefault()});
+ el.addEventListener('pointermove',e=>{if(!d||e.pointerId!==d.id||!d.g.isConnected)return;const p=pt(e);d.g.setAttribute('transform',moveTo(p[0]+d.x,p[1]+d.y))});
+ for(const n of['pointerup','pointercancel'])el.addEventListener(n,()=>{d?.g.classList.remove('on');d=null});
+ el.addEventListener('keydown',e=>{const g=e.target.closest('.mv'),k={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];if(!g||!k)return;e.preventDefault();const n=now(),u=mv.key==='board'?50:5;g.setAttribute('transform',moveTo(n[0]+k[0]*u,n[1]+k[1]*u))});}
+
+/* 黒板の絵。1目もり=1mm、床から黒板の下まで80cm、人は160cm */
+function board(){
+ const t=L,B=S.board*10,BH=B>=2700?1200:900,ax=Math.max(130,(t.TW-B)/2+60),bx=ax,px=bx+(B-t.TW)/2,floor=Math.max(150+BH,t.TH/2+BH/2+150)+800,by=floor-800-BH,py=by+(BH-t.TH)/2,fx=bx+Math.max(B,(B+t.TW)/2)+330,W=fx+300,H=floor+130;
+ const ink='stroke="#2b3b33" stroke-width="16" stroke-linecap="round" fill="none"',y=floor+40;
+ const over=t.TW>B||t.TH>BH, fs=W<3200?78:104;
+ $('board').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="黒板に貼ったときの大きさ">
+<rect y="${floor}" width="${W}" height="130" fill="#d9b98a"/><rect y="${floor-34}" width="${W}" height="34" fill="#c39a63"/>
+<rect x="${bx-40}" y="${by-40}" width="${B+80}" height="${BH+80}" rx="14" fill="#b07f45"/><rect x="${bx}" y="${by}" width="${B}" height="${BH}" fill="#2c6249"/>
+<rect x="${bx-40}" y="${by+BH+40}" width="${B+80}" height="36" fill="#8f6432"/><rect x="${bx+80}" y="${by+BH+20}" width="90" height="22" rx="6" fill="#fff"/><rect x="${bx+190}" y="${by+BH+20}" width="70" height="22" rx="6" fill="#f6d34d"/>
+${mover("board",px,py,[Math.min(bx,bx+B-t.TW),Math.max(bx,bx+B-t.TW),Math.min(by,by+BH-t.TH),Math.max(by,by+BH-t.TH)],t.TW,t.TH,120)}<rect width="${t.TW}" height="${t.TH}" fill="#fff"/>${pic(t,M,M)}<path d="${seams(t)}" stroke="#e2601c" stroke-width="${W/700}" stroke-dasharray="${W/110} ${W/170}" fill="none"/>${over?`<rect width="${t.TW}" height="${t.TH}" fill="none" stroke="#e2601c" stroke-width="12"/>`:''}</g>
+<circle cx="${fx}" cy="${y-1440}" r="150" fill="#fff" ${ink}/><path ${ink} stroke-width="22" d="M${fx-60} ${y-1470}v24M${fx+40} ${y-1470}v24M${fx-52} ${y-1390}q42 44 84 0"/>
+<path ${ink} d="M${fx} ${y-1290}V${y-640}M${fx} ${y-640}l-120 620M${fx} ${y-640}l120 620M${fx} ${y-1130}l-230 -150M${fx} ${y-1130}l170 330"/>
+<text x="${W-20}" y="${floor+98}" text-anchor="end" font-size="${fs*.8}" font-weight="700" fill="#5a3d14">黒板${S.board/100}m・人は160cm</text></svg>`;
+ const nm=nameOf(t);
+ $('info').textContent=`${S.paper}が${t.n}枚${nm&&t.n>1?`（${nm}くらい）`:''}　横${cm(t.TW)}×たて${cm(t.TH)}cm`;
+ const dpi=doc&&doc.kind==='img'?src.w*src.crop[2]/(t.w/25.4):999;
+ $('warn').textContent=over?'黒板からはみ出します。':dpi<50?'写真があらいので、近くで見るとぼやけます。':'';
+}
+/* 印刷される1枚。切る線・のりしろの印は PDF とそろえる */
+function marks(t,i,j){
+ const a=[],l=i>0,u=j>0,r=i<t.c-1,d=j<t.r-1,R=t.W-M,B=t.H-M,cut=(x1,y1,x2,y2)=>a.push([x1,y1,x2,y2,1]),tick=(x1,y1,x2,y2)=>a.push([x1,y1,x2,y2,0]);
+ if(l)cut(M,M,M,B);if(u)cut(M,M,R,M);
+ if(t.o){ // のりしろのはじまり：次の紙のはしを合わせる印（重ねるとかくれる）
+  if(r){const x=R-t.o+.3;tick(x,M,x,M+9);tick(x,B-9,x,B)}
+  if(d){const y=B-t.o+.3;tick(M,y,M+9,y);tick(R-9,y,R,y)}
+ }else{if(r)cut(R,M,R,B);if(d)cut(M,B,R,B)}
+ return a;
+}
+function sheets(){
+ const t=L;let h='';
+ for(let j=0;j<t.r;j++)for(let i=0;i<t.c;i++){
+  const tx=i*(t.pw-t.o),ty=j*(t.ph-t.o),R=t.W-M,B=t.H-M;
+  let g='';if(t.o){if(i<t.c-1)g+=`<rect x="${R-t.o}" y="${M}" width="${t.o}" height="${t.ph}"/>`;if(j<t.r-1)g+=`<rect x="${M}" y="${B-t.o}" width="${t.pw}" height="${t.o}"/>`}
+  h+=`<figure><svg viewBox="0 0 ${t.W} ${t.H}" role="img" aria-label="${j*t.c+i+1}枚目"><svg x="${M}" y="${M}" width="${t.pw}" height="${t.ph}" viewBox="${tx} ${ty} ${t.pw} ${t.ph}">${pic(t,0,0)}</svg><g fill="#f6c34d" opacity=".45">${g}</g>${marks(t,i,j).map(m=>`<path d="M${m[0]} ${m[1]}L${m[2]} ${m[3]}" stroke="${m[4]?'#e2601c':'#333'}" stroke-width="2.2"${m[4]?' stroke-dasharray="7 5"':''}/>`).join('')}</svg>${j*t.c+i+1}枚目</figure>`}
+ $('sheets').innerHTML=h;
+ const lap=t.o>0,one=t.n===1;
+ $('how').innerHTML=[`用紙を${S.paper}、倍率を「100%」か「実際のサイズ」にして、片面で印刷します。`,...(one?[]:lap?['左と上に点線がある紙は、点線で切ります。','となりの紙の小さな線に、切ったはしを合わせて、重ねてのりではります。']:['点線があるところを切ります。','絵を合わせて、うらからテープでとめます。'])].map(x=>`<li>${x}</li>`).join('');
+ $('jnote').textContent=lap?'1cmの重なりがつきます。切るのは左と上だけなので、早くつながります。':'重なりなし。つなぎ目を全部切って、うらからテープでとめます。';
+}
+/* ---- ノートにはる ---- */
+const box=(bw,bh)=>{const w=src.w*src.crop[2],h=src.h*src.crop[3],k=Math.min(bw/w,bh/h);return{k,w:w*k,h:h*k}};
+function nlay(){
+ const top=box(BOX[0][2],BOX[0][3]),b=BOX.find(b=>b[0]===S.nbox),z=S.nw?box(Math.min(S.nw,top.w),999):box(b[2],b[3]);let t;
+ for(const land of[0,1]){let[W,H]=PAPER[S.npaper];if(land)[W,H]=[H,W];const c=Math.floor((W-M*2)/z.w+1e-6),r=Math.floor((H-M*2)/z.h+1e-6);if(!t||c*r>t.c*t.r)t={W,H,c,r}}
+ const n=t.c*t.r,pages=Math.ceil(S.ncls/n);
+ return{...t,...z,n,pages,max:top.w,x0:(t.W-t.c*z.w)/2,y0:(t.H-t.r*z.h)/2};
+}
+const put=(t,x,y)=>pic({x:0,y:0,w:t.w,h:t.h},x,y);
+// 切る線は、となりと1本を共有する（切る回数が少なくてすむ）
+function ncuts(t){const a=[],X=t.x0+t.c*t.w,Y=t.y0+t.r*t.h;for(let i=0;i<=t.c;i++)a.push([t.x0+i*t.w,t.y0,t.x0+i*t.w,Y]);for(let j=0;j<=t.r;j++)a.push([t.x0,t.y0+j*t.h,X,t.y0+j*t.h]);return a}
+const book=(t,label)=>{let d='';for(let y=26;y<246;y+=10)d+=`M8 ${y}H171`;
+ const x=(177-t.w)/2,y=Math.max(5,Math.min(16,(250-t.h)/2)),g=label?mover('note',x,y,[0,177-t.w,0,250-t.h],t.w,t.h,6):`<g transform="translate(${x} ${y})">`;
+ return`<svg viewBox="-9 -3 194 258" ${label?`role="group" aria-label="${label}"`:'aria-hidden="true"'}><rect x="-6" y="0" width="185" height="252" rx="4" fill="#5b8fb8"/><rect width="177" height="250" rx="2" fill="#fff"/><path d="${d}" stroke="#a9c9de" stroke-width=".7"/>${g}${put(t,0,0)}<rect width="${t.w}" height="${t.h}" fill="none" stroke="#7b8a82" stroke-width=".8"/></g></svg>`};
+function drawNote(){
+ const t=L=nlay(),seen=[];
+ let g='';for(let j=0;j<t.r;j++)for(let i=0;i<t.c;i++)g+=put(t,t.x0+i*t.w,t.y0+j*t.h);
+ $('board').innerHTML=`<div id="pair"><figure>${book(t,'B5ノートに貼ったときの大きさ')}B5ノートに貼ると</figure><figure><svg viewBox="-2 -2 ${t.W+4} ${t.H+4}" role="img" aria-label="印刷される紙"><rect width="${t.W}" height="${t.H}" fill="#fff" stroke="#b9ab8c" stroke-width=".8"/>${g}${ncuts(t).map(m=>`<path d="M${m[0]} ${m[1]}L${m[2]} ${m[3]}" stroke="#e2601c" stroke-width="1" stroke-dasharray="4 3"/>`).join('')}</svg>${S.npaper}に${t.n}人分</figure></div>`;
+ const spare=t.pages*t.n-S.ncls,c1=v=>(v/10).toFixed(1).replace('.0','');
+ $('info').textContent=`横${c1(t.w)}×たて${c1(t.h)}cm　${S.npaper}が${t.pages}枚で${S.ncls}人分${spare?`（あまり${spare}）`:''}`;
+ const pc=doc.kind==='pdf'?Math.round(t.k/(25.4/72)*100):0,dpi=doc.kind==='img'&&!doc.sample?src.w*src.crop[2]/(t.w/25.4):999;
+ $('warn').textContent=pc&&pc<65?`もとの${pc}%に縮みます。小さい文字は読みにくいかもしれません。`:dpi<100?'写真があらいので、ぼやけるかもしれません。':'';
+ $('ncards').innerHTML=BOX.map(b=>[b,box(b[2],b[3])]).filter(([,z])=>!seen.some(w=>Math.abs(w-z.w)<4)&&seen.push(z.w)).map(([b,z])=>`<button type="button" data-b="${b[0]}" aria-pressed="${Math.abs(z.w-t.w)<.5}">${book(z)}<b style="font-size:14px;line-height:1.6">${b[1]}</b><span>${c1(z.w)}×${c1(z.h)}cm</span></button>`).join('');
+ document.querySelector('[data-s=nw] output').textContent=c1(t.w)+'cm';
+ if(document.activeElement!==$('ncls'))$('ncls').value=S.ncls;
+ $('nhow').innerHTML=[`用紙を${S.npaper}、倍率を「100%」か「実際のサイズ」にします。`,S.nall?`そのまま印刷すると、${t.pages}枚で${t.pages*t.n}人分できます。`:`部数を${t.pages}にして印刷すると、${t.pages*t.n}人分できます。印刷機で刷るときもこちらが便利です。`,'点線で切ります。となりと同じ線なので、1回で両方切れます。'].map(x=>`<li>${x}</li>`).join('');
+ $('pdf').innerHTML=`ノート用だけPDFに<small>${S.npaper} ${S.nall?t.pages:1}枚</small>`;
+}
+function draw(){
+ if(!src)return;
+ const note=S.mode==='note';all('[data-m]').forEach(e=>e.hidden=e.dataset.m!==S.mode);
+ if(note)drawNote();else drawBoard();
+ all('[data-k]').forEach(r=>r.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(r.dataset.k==='land'?L.land:S[r.dataset.k])===b.dataset.v)));
+ const B=note?blay(choices()):L,N=note?L:nlay();$('both').innerHTML=`両方まとめてPDFに<small>黒板${S.paper} ${B.n}枚＋ノート${S.npaper} ${N.pages}枚</small>`;
+ $('pages').hidden=doc.pages<2;$('pno').textContent=`${doc.page} / ${doc.pages}ページ`;$('pprev').disabled=doc.page<=1;$('pnext').disabled=doc.page>=doc.pages;
+ for(const[i,m]of[['cAll','all'],['cTrim','trim'],['cSel','sel']])$(i).setAttribute('aria-pressed',src.mode===m);
+}
+function drawBoard(){
+ const ch=choices();L=blay(ch);const cur=S.own?null:L;
+ $('cards').innerHTML=ch.map(t=>{const k=Math.min(80/t.TW,62/t.TH),w=t.TW*k,h=t.TH*k,nm=nameOf(t);
+  return`<button type="button" data-n="${t.n}" aria-pressed="${t===cur}"><svg viewBox="0 0 84 66" aria-hidden="true"><g transform="translate(${(84-w)/2} ${(66-h)/2}) scale(${k})"><rect width="${t.TW}" height="${t.TH}" fill="#fff" stroke="#1f8a5b" stroke-width="${1.4/k}"/>${pic(t,M,M)}<path d="${seams(t)}" stroke="#e2601c" stroke-width="${1.2/k}"/></g></svg><b>${t.n}枚</b>${nm?`<i>${nm}くらい</i>`:`<i>横${t.c}×たて${t.r}</i>`}<span>${cm(t.TW)}×${cm(t.TH)}cm</span></button>`}).join('');
+ for(const k of['c','r'])document.querySelector(`[data-s=${k}] output`).textContent=L[k]+'枚';
+ $('pdf').innerHTML=`黒板用だけPDFに<small>${S.paper} ${L.n}枚</small>`;
+ board();sheets();
+}
+
+/* ---- PDFをつくる ---- */
+/* 線や文字をそのままのばせるPDFかどうか。書きこみ・レイヤーつき・鍵つきは絵にしてからのばす */
+async function vector(P,out){
+ if(doc.kind!=='pdf')return null;
+ try{
+  const an=await src.pg.getAnnotations();if(an.some(a=>!['Link','Popup'].includes(a.subtype)))return null;
+  const oc=await doc.pj.getOptionalContentConfig();if(oc?.getGroups?.())return null;
+  const from=await P.PDFDocument.load(doc.data,{updateMetadata:false,ignoreEncryption:true});if(from.isEncrypted)return null;
+  const p=from.getPage(doc.page-1),[l,b,r,t]=src.pg.view,e=await out.embedPage(p,{left:l,bottom:b,right:r,top:t}),bw=r-l,bh=t-b,rot=(src.pg.rotate+doc.rot)%360;
+  await out.flush();
+  return{ref:e.ref,m:{0:[1,0,0,1,0,0],90:[0,-1,1,0,0,bw],180:[-1,0,0,-1,bw,bh],270:[0,1,-1,0,bh,0]}[rot]};
+ }catch(e){console.warn(e);return null}
+}
+async function raster(out){
+ let c;
+ if(doc.kind==='pdf'){const v=src.pg.getViewport({scale:fitK(src.w,src.h,6000,16e6),rotation:(src.pg.rotate+doc.rot)%360});let x;[c,x]=canvas(v.width,v.height);await src.pg.render({canvasContext:x,viewport:v,intent:'print'}).promise}
+ else c=doc.rot?turn(doc.im,doc.im.width,doc.im.height,doc.rot):doc.im;
+ const im=await out.embedJpg(await (await blobOf(c)).arrayBuffer());await out.flush();
+ return{ref:im.ref,m:[src.w,0,0,src.h,0,0]};
+}
+async function makePDF(both){
+ const P=await pdflib(),out=await P.PDFDocument.create(),k=72/25.4,f=await out.embedFont(P.StandardFonts.Helvetica);
+ const o=await vector(P,out)||await raster(out);
+ out.setTitle('拡大印刷');out.catalog.set(P.PDFName.of('ViewerPreferences'),out.context.obj({PrintScaling:'None'}));
+ const{pushGraphicsState:q,popGraphicsState:Q,concatTransformationMatrix:cmx,rectangle,clip,endPath,drawObject}=P;
+ // まとめるときは 黒板用→ノート用 の順。ノート用は部数で刷れないので、必ず人数分のページを入れる
+ if(both||S.mode==='board')sheetPages(blay(choices()));
+ if(both||S.mode==='note')notePages(nlay());
+ return out.save();
+ function notePages(t){ // 同じ資料を人数分ならべる
+  const s=t.k*k;
+  for(let n=0;n<(both||S.nall?t.pages:1);n++){const pg=out.addPage([t.W*k,t.H*k]),name=pg.node.newXObject('Pic',o.ref);
+   for(let j=0;j<t.r;j++)for(let i=0;i<t.c;i++){const x=t.x0+i*t.w,y=t.y0+j*t.h;pg.pushOperators(q(),rectangle(x*k,(t.H-y-t.h)*k,t.w*k,t.h*k),clip(),endPath(),cmx(s,0,0,s,x*k-src.crop[0]*src.w*s,(t.H-y)*k+src.crop[1]*src.h*s-src.h*s),cmx(...o.m),drawObject(name),Q())}
+   for(const[a,b,c,d]of ncuts(t))pg.drawLine({start:{x:a*k,y:(t.H-b)*k},end:{x:c*k,y:(t.H-d)*k},thickness:.5,color:P.rgb(.45,.45,.45),dashArray:[4,4]})}
+ }
+ function sheetPages(t){for(let j=0;j<t.r;j++)for(let i=0;i<t.c;i++){
+  const pg=out.addPage([t.W*k,t.H*k]),tx=i*(t.pw-t.o),ty=j*(t.ph-t.o),X=v=>(M+v-tx)*k,Y=v=>(t.H-M-v+ty)*k,s=t.k*k,name=pg.node.newXObject('Pic',o.ref);
+  pg.pushOperators(q(),rectangle(M*k,M*k,t.pw*k,t.ph*k),clip(),endPath(),rectangle(X(t.x),Y(t.y+t.h),t.w*k,t.h*k),clip(),endPath(),cmx(s,0,0,s,X(t.X0),Y(t.Y0)-src.h*s),cmx(...o.m),drawObject(name),Q());
+  for(const[a,b,c,d,cut]of marks(t,i,j))pg.drawLine({start:{x:a*k,y:(t.H-b)*k},end:{x:c*k,y:(t.H-d)*k},thickness:.6,color:P.rgb(.35,.35,.35),...(cut?{dashArray:[5,4]}:{})});
+  // 番号は、重ねるとかくれる のりしろの中に入れる
+  if(t.o&&(i<t.c-1||j<t.r-1)){const s=`${j*t.c+i+1}/${t.n}`,x=i<t.c-1?t.W-M-t.o+1.2:t.W-M-14,y=j<t.r-1?M+3:M+14;pg.drawRectangle({x:(x-.6)*k,y:(y-1)*k,width:f.widthOfTextAtSize(s,9)+3,height:12,color:P.rgb(1,1,1)});pg.drawText(s,{x:x*k,y:y*k,size:9,font:f,color:P.rgb(.35,.35,.35)})}
+ }}
+}
+
+/* ---- 画面 ---- */
+function say(m){$('msg').textContent=m}
+function wait(d){busy+=d;$('pdf').disabled=$('both').disabled=busy>0}
+function set(o){S={...S,...o};say('');save();draw()}
+all('[data-k]').forEach(r=>r.innerHTML=OPT[r.dataset.k].map(([v,t])=>`<button type="button" data-v="${v}">${t}</button>`).join(''));
+all('[data-s]').forEach(e=>e.innerHTML='<button type="button" data-d="-1" aria-label="へらす">−</button><output></output><button type="button" data-d="1" aria-label="ふやす">＋</button>');
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b||!src)return;
+ if(b.dataset.n)return set({n:+b.dataset.n,own:0});
+ if(b.dataset.b)return set({nbox:b.dataset.b,nw:0});
+ if(b.dataset.p)return set({ncls:Math.max(1,Math.min(300,S.ncls+ +b.dataset.p))});
+ const r=b.closest('[data-k]'),s=b.closest('[data-s]'),me={own:1,c:L.c,r:L.r,land:L.land};
+ if(r){const k=r.dataset.k,v=OPT[k].find(o=>String(o[0])===b.dataset.v)[0];return set(k==='land'?{...me,land:v}:{[k]:v})}
+ if(s){const k=s.dataset.s;if(k==='nw')return set({nw:Math.max(20,Math.min(L.max,Math.round(L.w/5+ +b.dataset.d)*5))});set({...me,[k]:Math.max(1,Math.min(8,L[k]+ +b.dataset.d))})}
+});
+$('ncls').oninput=e=>{const v=Math.round(+e.target.value);if(v>=1&&v<=300)set({ncls:v})};$('ncls').onblur=()=>{$('ncls').value=S.ncls};
+$('file').onchange=e=>{const f=e.target.files[0];openFile(f);e.target.value=''};
+for(const n of['dragover','dragleave','drop'])addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('on',n==='dragover');if(n==='drop')openFile(e.dataTransfer.files[0])});
+addEventListener('paste',e=>{const f=[...(e.clipboardData?.files||[])][0];if(f){e.preventDefault();openFile(f)}});
+async function go(o){wait(1);try{Object.assign(doc,o);await show()}catch(e){console.error(e);say('このページは表示できませんでした。')}finally{wait(-1)}}
+$('pprev').onclick=()=>doc.page>1&&!busy&&go({page:doc.page-1});
+$('pnext').onclick=()=>doc.page<doc.pages&&!busy&&go({page:doc.page+1});
+$('rot').onclick=()=>!busy&&go({rot:(doc.rot+90)%360});
+const crop=(c,m)=>{src.crop=c;src.mode=m;say('');draw()};
+$('cAll').onclick=()=>crop([0,0,1,1],'all');
+$('cTrim').onclick=()=>{const c=trim();c?crop(c,'trim'):say('白いふちは見つかりませんでした。')};
+{let p0=null,box=null;const el=$('crop'),pos=e=>{const r=$('cimg').getBoundingClientRect();return[Math.max(0,Math.min(1,(e.clientX-r.left)/r.width)),Math.max(0,Math.min(1,(e.clientY-r.top)/r.height))]};
+ const paint=()=>{$('sel').hidden=!box;if(box)Object.assign($('sel').style,{left:box[0]*100+'%',top:box[1]*100+'%',width:box[2]*100+'%',height:box[3]*100+'%'});$('cOk').disabled=!box||box[2]<.03||box[3]<.03};
+ $('cSel').onclick=()=>{$('cimg').src=src.url;box=src.mode==='sel'?src.crop:null;paint();$('dlg').showModal()};
+ el.onpointerdown=e=>{p0=pos(e);box=null;el.setPointerCapture(e.pointerId);paint()};
+ el.onpointermove=e=>{if(!p0)return;const p=pos(e);box=[Math.min(p[0],p0[0]),Math.min(p[1],p0[1]),Math.abs(p[0]-p0[0]),Math.abs(p[1]-p0[1])];paint()};
+ el.onpointerup=el.onpointercancel=()=>{p0=null};
+ $('cOk').onclick=()=>{crop(box,'sel');$('dlg').close()};$('cNo').onclick=()=>$('dlg').close();}
+
+let dl=null,last='';
+if(window.claude?.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+async function exportPDF(both){
+ if(!src||busy)return;wait(1);say('PDFをつくっています…');
+ try{
+  const note=S.mode==='note',pa=note?S.npaper:S.paper,n=note?S.ncls+'人分':L.n+'枚',B=blay(choices()).n,all=B+nlay().pages,bytes=await makePDF(both),blob=new Blob([bytes],{type:'application/pdf'}),file=`${both?`黒板とノート_${S.ncls}人分`:`${note?'ノート用':'拡大'}_${pa}_${n}`}_${doc.name.replace(/\.[^.]+$/,'').replace(/[^\p{L}\p{N} _-]/gu,'').slice(0,40)||'資料'}.pdf`;
+  if(window.claude?.use){
+   if(!dl)return say('この画面ではPDFを保存できません。少し待って、もう一度おしてください。');
+   await dl.save({filename:file,data:blob});
+  }else{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=file;document.body.append(a);a.click();a.remove();if(last)URL.revokeObjectURL(last);last=a.href}
+  say(!both?`できました。${pa}の紙に「100%」で印刷してください。`:S.paper===S.npaper?`できました。全部${pa}です。「100%」で印刷してください。`:`できました。1〜${B}ページは${S.paper}、${B+1}〜${all}ページは${S.npaper}の紙です。`);
+  if(last){const o=document.createElement('a');o.href=last;o.target='_blank';o.textContent=' PDFをひらく';o.style.cssText='color:var(--gd);font-weight:700';$('msg').append(o)}
+ }catch(e){console.error(e);say(e?.code==='declined'?'保存をやめました。':e?.code==='host_unavailable'?'このアプリでは保存できません。ブラウザで開いてください。':e?.message==='lib'?'部品を読みこめませんでした。ネットのつながりを確かめてください。':'PDFにできませんでした。もう一度おしてください。')}
+ finally{wait(-1)}
+}
+$('pdf').onclick=()=>exportPDF(false);$('both').onclick=()=>exportPDF(true);
+
+/* 見本：小数の数直線 */
+function sample(){
+ const[c,x]=canvas(2970,2100),f=(w,s)=>x.font=`${w} ${s}px "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif`;
+ x.textAlign='center';x.fillStyle='#1d3329';f(900,250);x.fillText('0.1は 1を10こに',1485,480);x.fillText('分けた 1こ分',1485,800);
+ x.strokeStyle='#1d3329';x.lineCap='round';x.lineWidth=16;x.beginPath();x.moveTo(235,1450);x.lineTo(2735,1450);
+ for(let i=0;i<=10;i++){const h=i%10?70:130;x.moveTo(235+i*250,1450-h);x.lineTo(235+i*250,1450+(i%10?0:40))}x.stroke();
+ x.strokeStyle='#e2601c';x.lineWidth=34;x.beginPath();x.moveTo(235,1450);x.lineTo(485,1450);x.stroke();
+ f(900,190);x.fillText('0',235,1690);x.fillText('1',2735,1690);x.fillStyle='#e2601c';x.fillText('0.1',485,1690);
+ return c;
+}
+const first=()=>{if(doc&&!doc.sample)return;doc={kind:'img',name:'見本',im:sample(),pages:1,page:1,rot:0,sample:1};return show()};
+first();
+Promise.all([500,900].map(w=>document.fonts.load(`${w} 40px "Zen Maru Gothic"`,'0.1は10こに分けた'))).then(first).catch(()=>{});
+window.addEventListener('load',()=>setTimeout(()=>pdflib().catch(()=>{}),1500));
+}
+</script>
+</body>
+</html>
