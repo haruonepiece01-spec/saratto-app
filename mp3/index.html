@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>さらっとMP3メーカー｜動画やWAVの音をMP3に、いらない所も切れる</title>
+<meta name="claude:search" content="動画やWAVなどの音をMP3に変える先生用のページ。運動会や文化祭、授業の音源づくりに使う。ファイルを入れると音の波が出て、両はしのつまみを動かしていらない所を切り、だんだん小さくする、音量をそろえるなどをえらんでMP3で保存する。白地に緑の画面。オンラインオーディオコンバーター、音声変換、動画から音をぬき出す、MP3 converter, audio trimmer.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="動画やWAV、M4Aなどの音をMP3に変える先生用のページ。運動会や文化祭、授業の音源づくりに。音の波を見ながらいらない所を切り、だんだん小さくしたり、音量をそろえたりできます。ファイルは外に送られません。">
+<link rel="canonical" href="https://saratto-app.com/mp3/">
+<meta property="og:title" content="さらっとMP3メーカー｜動画やWAVの音をMP3に、いらない所も切れる"><meta property="og:description" content="動画やWAV、M4Aなどの音をMP3に変える先生用のページ。運動会や文化祭、授業の音源づくりに。音の波を見ながらいらない所を切り、だんだん小さくしたり、音量をそろえたりできます。ファイルは外に送られません。">
+<meta property="og:site_name" content="さらっとアプリ"><meta property="og:image" content="https://saratto-app.com/brand/og.png"><meta property="og:url" content="https://saratto-app.com/mp3/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../brand/icon-180.png"><link rel="apple-touch-icon" href="../brand/icon-180.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<style>
+:root{color-scheme:light;--ink:#1d3329;--sub:#51685c;--g:#1f8a5b;--gd:#14643f;--pale:#e6f4ec;--line:#c5dccf}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:500 16px/1.55 "Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #f0a81c;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{background:var(--g);color:#fff;padding:12px max(16px,3vw)}
+h1{margin:0;font-size:24px;font-weight:900;line-height:1.2}header p{margin:2px 0 0;font-size:14px}
+main{max-width:860px;margin:auto;padding:16px max(16px,3vw) 150px}
+</style>
+</head>
+<body>
+<header><h1>さらっとMP3メーカー</h1><p>動画や音を入れるだけで、MP3に</p></header>
+<main>
+<style>
+#drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:min(56vh,440px);padding:20px;border:3px dashed var(--g);border-radius:24px;background:var(--pale);text-align:center;cursor:pointer}
+#drop.on{background:#cfe8da}#drop:focus-within{outline:3px solid #f0a81c;outline-offset:2px}
+#drop svg{width:min(100%,400px);height:auto}
+#drop b{font-size:clamp(22px,6vw,30px);font-weight:900;color:var(--gd);line-height:1.3}#drop span{color:var(--sub);font-weight:700}
+#file{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+body.has #drop{min-height:56px;padding:8px 14px;border-width:2px;border-radius:16px}body.has #drop svg,body.has #drop span{display:none}body.has #drop b{font-size:17px}
+#try{display:block;margin:10px auto 0;min-height:44px;border:0;background:none;color:var(--gd);font-weight:700;text-decoration:underline}
+.note{margin:10px 0 0;font-size:14px;color:var(--sub);text-align:center}
+#list{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 2px}
+#list button{flex:none;max-width:210px;min-height:44px;padding:4px 14px;border:2px solid var(--line);border-radius:22px;background:#fff;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#list button[aria-pressed=true]{border-color:var(--g);background:var(--g);color:#fff}
+</style>
+<label id="drop"><svg viewBox="0 0 400 150" aria-hidden="true"><g fill="none" stroke="#14643f" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><rect x="12" y="14" width="104" height="74" rx="12" fill="#fff"/><path d="M52 34v34l30-17z" fill="#1f8a5b"/><rect x="66" y="66" width="92" height="70" rx="12" fill="#fff"/><path d="M84 95v12M98 84v34M112 92v18M126 80v42M140 96v10"/><path d="M184 76h40m-15-16 16 16-16 16" stroke="#e2601c"/></g><rect x="250" y="22" width="136" height="108" rx="22" fill="#1f8a5b"/><text x="318" y="92" text-anchor="middle" font-size="45" font-weight="900" fill="#fff">MP3</text></svg>
+<b id="dt">動画や音をえらぶ</b><span>何曲でも、まとめて入れられます</span><input type="file" id="file" multiple accept="audio/*,video/*,.wav,.m4a,.aac,.mp3,.ogg,.oga,.opus,.flac,.aif,.aiff,.caf,.mp4,.mov,.m4v,.webm,.mkv"></label>
+<button type="button" id="try">おためしの曲でさわってみる</button>
+<p class="note" id="safe">入れたファイルが外に送られることはありません。変換はこの端末の中だけでおこないます。</p>
+<div id="list" hidden></div>
+
+<style>
+#ed{padding-top:12px}
+#kata{margin-top:26px;padding:16px;border-radius:18px;background:var(--pale)}
+#kata dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;margin:8px 0 0}#kata dt{font-weight:900}#kata dd{margin:0}
+#kata p{margin:10px 0 0;font-size:15px}#kata a,#credit a{color:var(--gd);font-weight:700}
+#credit{margin:18px 0 0;font-size:14px;color:var(--sub)}
+#name{width:100%;min-height:48px;border:0;border-bottom:2px solid var(--line);border-radius:0;font-size:20px;font-weight:900;background:none}
+#wrap{position:relative;margin:14px -4px 0;touch-action:pan-y}
+#wave{display:block;width:100%;height:clamp(150px,26vh,220px);cursor:pointer;user-select:none;-webkit-user-select:none}
+#play{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:300px;min-height:64px;margin:12px auto 0;border:0;border-radius:32px;background:#c94f11;color:#fff;font-size:21px;font-weight:900}
+#play svg{width:26px;height:26px;fill:currentColor}
+#ends{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+#ends>div{border:2px solid var(--line);border-radius:18px;padding:10px;text-align:center}
+h2{margin:0;font-size:16px;font-weight:900;color:var(--gd)}
+.t{display:flex;align-items:center;justify-content:space-between;gap:2px}.t output{font-size:clamp(18px,5.4vw,25px);font-weight:900;font-variant-numeric:tabular-nums}
+.t button{flex:none;width:44px;height:44px;border:1.5px solid var(--line);border-radius:50%;background:#fff;font-size:22px;line-height:1;font-weight:700}
+.here{width:100%;min-height:46px;margin-top:8px;padding:4px;border:0;border-radius:14px;background:var(--pale);color:var(--gd);font-weight:900;font-size:15px;line-height:1.25}
+#opt{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+#opt button{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:96px;padding:10px 4px;border:2px solid var(--line);border-radius:18px;background:#fff;font-weight:900;font-size:14px;line-height:1.3}
+#opt svg{width:58px;height:30px;fill:none;stroke:var(--g);stroke-width:4;stroke-linecap:round}
+#opt button[aria-pressed=true]{background:var(--g);border-color:var(--g);color:#fff}#opt button[aria-pressed=true] svg{stroke:#fff}
+#sec{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px;font-weight:700}
+#sec button{min-height:44px;padding:4px 14px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:700}#sec button[aria-pressed=true]{background:var(--g);color:#fff;border-color:var(--g)}
+#reset{display:block;margin:12px auto 0;min-height:44px;border:0;background:none;color:var(--sub);font-weight:700;text-decoration:underline}
+#bar{position:fixed;z-index:3;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--line);padding:10px max(16px,3vw) calc(10px + env(safe-area-inset-bottom,0px));text-align:center}
+#msg{margin:0 0 6px;font-size:15px;font-weight:700;line-height:1.4}#msg:empty{display:none}
+#save{position:relative;overflow:hidden;width:100%;max-width:480px;min-height:62px;border:0;border-radius:20px;background:var(--gd);color:#fff;font-size:21px;font-weight:900;line-height:1.2}
+#save i{position:absolute;inset:0 auto 0 0;width:0;background:#2fae76}#save span{position:relative}#save small{font-size:14px;font-weight:700}
+#next{display:block;margin:6px auto 0;min-height:44px;border:0;background:none;color:var(--gd);font-weight:900;text-decoration:underline}
+button:disabled{opacity:.55}#save:disabled{opacity:1}
+@media(max-width:560px){.t{flex-wrap:wrap;justify-content:center;gap:4px 28px}.t output{order:-1;width:100%}}
+</style>
+<div id="ed" hidden>
+<input id="name" aria-label="保存する名前" autocomplete="off" enterkeyhint="done">
+<div id="wrap"><canvas id="wave" role="img" aria-label="音の波。緑のつまみを動かすと、使うところが変わります"></canvas></div>
+<button type="button" id="play"></button>
+<div id="ends">
+<div><h2>はじめ</h2><div class="t"><button type="button" data-a="-.1" aria-label="はじめを0.1秒早く">−</button><output id="ta"></output><button type="button" data-a=".1" aria-label="はじめを0.1秒おそく">＋</button></div><button type="button" class="here" id="ha">いまの所から<br>はじめる</button></div>
+<div><h2>おわり</h2><div class="t"><button type="button" data-b="-.1" aria-label="おわりを0.1秒早く">−</button><output id="tb"></output><button type="button" data-b=".1" aria-label="おわりを0.1秒おそく">＋</button></div><button type="button" class="here" id="hb">いまの所で<br>おわる</button></div>
+</div>
+<div id="opt">
+<button type="button" data-o="fin"><svg viewBox="0 0 58 30" aria-hidden="true"><path d="M4 13v4M14 11v8M24 8v14M34 5v20M44 3v24M54 3v24"/></svg>だんだん<br>大きく</button>
+<button type="button" data-o="fout"><svg viewBox="0 0 58 30" aria-hidden="true"><path d="M54 13v4M44 11v8M34 8v14M24 5v20M14 3v24M4 3v24"/></svg>だんだん<br>小さく</button>
+<button type="button" data-o="even"><svg viewBox="0 0 58 30" aria-hidden="true"><path d="M4 4v22M14 4v22M24 4v22M34 4v22M44 4v22M54 4v22"/></svg>音量を<br>そろえる</button>
+</div>
+<div id="sec" hidden><span>かける時間</span></div>
+<button type="button" id="reset">はじめの形にもどす</button>
+</div>
+<section id="kata"><h2>MP3にできるファイルの形</h2>
+<dl><dt>動画</dt><dd>MP4、MOV（iPhoneの動画）、M4V、WebM、MKV</dd><dt>音</dt><dd>WAV、M4A、AAC、FLAC、OGG、MP3（切るだけもできます）</dd><dt>まだ</dt><dd>WMA、WMV、AVI、MPG、Apple Musicなど配信の曲</dd></dl>
+<p>スマホやタブレットの種類によって、開けないことがあります。長さは90分までです。</p>
+<p><b>できない形があったら、お知らせください。</b>ファイルの名前の最後（「.wma」など）を書いてもらえると助かります。<br><a href="https://saratto-app.com/?app=mp3">さらっとアプリの「声」の欄から知らせる</a></p></section>
+<p id="credit">つくった人：ひろき　<a href="https://saratto-app.com/">さらっとアプリの一覧へ</a><br>変換の部品：<a href="https://github.com/zhuker/lamejs">lamejs</a>（LGPL）、<a href="https://github.com/Vanilagy/mediabunny">Mediabunny</a>（MPL-2.0）</p>
+</main>
+<div id="bar" hidden><p id="msg" role="status"></p><button type="button" id="save"><i></i><span></span></button><button type="button" id="next" hidden></button></div>
+
+<script>
+{
+const $=i=>document.getElementById(i),all=q=>[...document.querySelectorAll(q)],RATE=44100;
+let items=[],cur=null,buf=null,peaks=null,gain=1,job=0,busy=false,head=0,drag=null;
+const fmt=s=>{s=Math.max(0,Math.round(s*10)/10);return Math.floor(s/60)+':'+(s%60).toFixed(1).padStart(4,'0')};
+const say=m=>{$('msg').textContent=m;if(m)$('bar').hidden=false};
+const near=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+/* ---- ファイルを開く ---- */
+let mbp;const mb=()=>mbp||(mbp=import('./mediabunny.js').catch(e=>{mbp=null;throw e}));
+const decode=ab=>new OfflineAudioContext(2,1,RATE).decodeAudioData(ab);
+const err=c=>Object.assign(new Error(c),{c});
+/* 動画は、先に音だけをぬき出して軽くしてから開く（大きい動画でも止まりにくい） */
+async function load(f){
+ let small=null;
+ try{
+  const M=await mb(),input=new M.Input({source:new M.BlobSource(f),formats:M.ALL_FORMATS});
+  const v=await input.getPrimaryVideoTrack(),a=await input.getPrimaryAudioTrack();
+  if(v&&!a)throw err('silent');
+  if(a){
+   if(await input.computeDuration()>5400)throw err('long');
+   if(v||f.size>6e7){
+    const c=a.codec||'',fm=/^pcm|ulaw|alaw/.test(c)?new M.WavOutputFormat():c==='mp3'?new M.Mp3OutputFormat():/opus|vorbis/.test(c)?new M.WebMOutputFormat():c==='flac'?new M.FlacOutputFormat():new M.Mp4OutputFormat();
+    const out=new M.Output({format:fm,target:new M.BufferTarget()});
+    const cv=await M.Conversion.init({input,output:out,showWarnings:false,video:{discard:true},audio:t=>t.id===a.id?{}:{discard:true}});
+    if(cv.isValid){await cv.execute();small=out.target.buffer}
+   }
+  }
+ }catch(e){if(e.c)throw e;console.warn(e)}
+ if(small)try{return await decode(small)}catch(e){console.warn(e)}
+ if(f.size>9e8)throw err('big');
+ return decode(await f.arrayBuffer());
+}
+const WHY={silent:'この動画には、音が入っていません。',long:'90分をこえるものは開けません。短く分けてから入れてください。',big:'ファイルが大きすぎて開けませんでした。パソコンでためしてください。'};
+
+function add(files){
+ const a=[...files].filter(f=>f.size);if(!a.length||busy)return;
+ const n=a.map(f=>({file:f,title:f.name.replace(/\.[^.]+$/,'')||'音源'}));items.push(...n);pick(n[0]);
+}
+async function pick(it){
+ const me=++job;stop();cur=it;buf=null;head=0;document.body.classList.add('has');$('dt').textContent='＋ ほかの曲も入れる';
+ $('try').hidden=$('safe').hidden=true;$('ed').hidden=true;$('next').hidden=true;$('bar').hidden=false;$('save').hidden=true;chips();say('読みこんでいます…');
+ try{
+  const b=it.make?it.make():await load(it.file);if(me!==job)return;
+  if(b.duration<.2)throw new Error('short');
+  buf=b;measure();
+  if(!it.set)it.set={a:0,b:b.duration,fin:false,fout:false,even:false,len:3};
+  head=it.set.a;$('name').value=it.title;$('ed').hidden=false;$('save').hidden=false;say('');draw();
+ }catch(e){console.error(e);if(me!==job)return;items=items.filter(x=>x!==it);cur=null;chips();
+  say(WHY[e.c]||`「${it.file.name}」は開けませんでした。下の「MP3にできるファイルの形」を見てください。`);
+  if(!items.length){document.body.classList.remove('has');$('dt').textContent='動画や音をえらぶ';$('try').hidden=$('safe').hidden=false}}
+}
+function chips(){
+ const l=$('list');l.hidden=items.length<2;l.replaceChildren(...items.map(it=>{const b=document.createElement('button');b.type='button';b.textContent=(it.done?'✓ ':'')+it.title;b.setAttribute('aria-pressed',it===cur);b.onclick=()=>{if(!busy&&it!==cur)pick(it)};return b}));
+ l.querySelector('[aria-pressed=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+/* 波の高さと、音量をそろえるときの倍率 */
+function measure(){
+ const N=1600,L=buf.length,d=[...Array(Math.min(2,buf.numberOfChannels))].map((_,i)=>buf.getChannelData(i));peaks=new Float32Array(N);
+ for(let i=0;i<N;i++){const s=Math.floor(i*L/N),e=Math.floor((i+1)*L/N),st=Math.max(1,(e-s)>>8);let m=0;for(const c of d)for(let j=s;j<e;j+=st){const v=Math.abs(c[j]);if(v>m)m=v}peaks[i]=m}
+ const W=RATE*.4|0,r=[];for(let s=0;s<L;s+=W){let q=0,n=0;const e=Math.min(L,s+W);for(const c of d)for(let j=s;j<e;j+=4){q+=c[j]*c[j];n++}r.push(q/n)}
+ const top=Math.max(...r.slice(0,20000)),k=r.filter(v=>v>top*.01),m=Math.sqrt(k.reduce((a,b)=>a+b,0)/(k.length||1));gain=m>1e-5?near(.2/m,.25,4):1;
+}
+/* だんだん大きく・小さくの形 */
+function lens(){const s=cur.set,D=s.b-s.a;let i=s.fin?s.len:0,o=s.fout?s.len:0;const k=Math.min(1,D/((i+o)||1));return[i*k,o*k]}
+function env(t){const s=cur.set,[i,o]=lens();if(t<s.a||t>s.b)return 0;return Math.min(i?Math.min(1,(t-s.a)/i):1,o?Math.min(1,(s.b-t)/o):1)}
+/* 大きくしても音が割れないように、上だけやわらかくおさえる */
+const soft=x=>{const a=Math.abs(x);return a<.8?x:Math.sign(x)*(.8+.18*Math.tanh((a-.8)/.18))};
+
+/* ---- 聞く ---- */
+let ac=null,node=null,t0=0,h0=0,raf=0;
+const curve=(()=>{const n=8193,c=new Float32Array(n);for(let i=0;i<n;i++)c[i]=soft((i/(n-1)*2-1)*4);return c})();
+function stop(){if(node){node.onended=null;try{node.stop()}catch(e){}node=null}cancelAnimationFrame(raf);icon()}
+async function start(){
+ stop();const s=cur.set;if(head<s.a||head>=s.b-.05)head=s.a;
+ try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+ ac=ac||new (window.AudioContext||webkitAudioContext)();const w=ac.resume();await Promise.race([w,new Promise(r=>setTimeout(r,600))]);if(!buf||node)return;
+ const n=ac.createBufferSource(),g=ac.createGain(),D=s.b-head,now=ac.currentTime+.03,[i,o]=lens();n.buffer=buf;
+ const v=g.gain;v.setValueAtTime(env(head+1e-6),now);
+ if(i&&head<s.a+i)v.linearRampToValueAtTime(1,now+s.a+i-head);
+ if(o){const f=s.b-o;if(head<f)v.setValueAtTime(1,now+f-head);v.linearRampToValueAtTime(0,now+D)}
+ if(s.even){const e=ac.createGain(),sh=ac.createWaveShaper();e.gain.value=gain/4;sh.curve=curve;n.connect(e).connect(sh).connect(g)}else n.connect(g);
+ g.connect(ac.destination);n.start(now,head,D);node=n;t0=now;h0=head;n.onended=()=>{if(node===n){node=null;head=s.a;cancelAnimationFrame(raf);icon();draw()}};icon();tick();
+}
+function tick(){if(!node)return;head=near(h0+ac.currentTime-t0,h0,cur.set.b);draw();raf=requestAnimationFrame(tick)}
+function icon(){$('play').innerHTML=node?'<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="6" height="18" rx="2"/><rect x="14" y="3" width="6" height="18" rx="2"/></svg>とめる':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l17 9-17 9z"/></svg>聞いてみる'}
+$('play').onclick=()=>node?(stop(),draw()):start();
+
+/* ---- 音の波 ---- */
+const cv=$('wave'),PAD=22;
+const X=t=>PAD+t/buf.duration*(cv.clientWidth-PAD*2),T=x=>near((x-PAD)/(cv.clientWidth-PAD*2),0,1)*buf.duration;
+function draw(){
+ if(!buf||!cur?.set)return;const s=cur.set,w=cv.clientWidth,h=cv.clientHeight,r=Math.min(3,devicePixelRatio||1);if(!w)return;
+ if(cv.width!==Math.round(w*r)||cv.height!==Math.round(h*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r)}
+ const c=cv.getContext('2d');c.setTransform(r,0,0,r,0,0);c.clearRect(0,0,w,h);
+ const xa=X(s.a),xb=X(s.b),top=30,H=h-top-6,mid=top+H/2;
+ c.fillStyle='#f1f1ee';c.fillRect(PAD,top,w-PAD*2,H);c.fillStyle='#e6f4ec';c.fillRect(xa,top,xb-xa,H);
+ for(let x=PAD;x<w-PAD;x+=4){const t=T(x+1.5),i=Math.floor(near((x-PAD)/(w-PAD*2),0,.9999)*peaks.length),i2=Math.max(i+1,Math.floor((x+4-PAD)/(w-PAD*2)*peaks.length));let p=0;for(let j=i;j<i2&&j<peaks.length;j++)p=Math.max(p,peaks[j]);
+  const on=t>=s.a&&t<=s.b;if(on){if(s.even)p=Math.abs(soft(p*gain));p*=env(t)}
+  const y=Math.max(1.5,Math.min(1,p)*H*.47);c.fillStyle=on?(t<head?'#14643f':'#1f8a5b'):'#c9cbc4';c.fillRect(x,mid-y,3,y*2)}
+ const hx=X(head);c.fillStyle='#c94f11';c.fillRect(hx-1.5,top-4,3,H+8);
+ for(const[x,d]of[[xa,-1],[xb,1]]){c.fillStyle='#14643f';c.fillRect(x-2,top,4,H);const l=d<0?x-20:x;c.beginPath();c.roundRect?c.roundRect(l,mid-30,20,60,d<0?[10,0,0,10]:[0,10,10,0]):c.rect(l,mid-30,20,60);c.fill();c.strokeStyle='#fff';c.lineWidth=2.5;c.lineCap='round';c.beginPath();c.moveTo(l+7,mid-9);c.lineTo(l+7,mid+9);c.moveTo(l+13,mid-9);c.lineTo(l+13,mid+9);c.stroke()}
+ c.fillStyle='#c94f11';c.font='900 16px "Zen Maru Gothic",sans-serif';c.textAlign='center';c.fillText(fmt(head),near(hx,26,w-26),18);
+ $('ta').textContent=fmt(s.a);$('tb').textContent=fmt(s.b);
+ for(const b of all('[data-o]'))b.setAttribute('aria-pressed',s[b.dataset.o]);
+ $('sec').hidden=!(s.fin||s.fout);for(const b of all('[data-l]'))b.setAttribute('aria-pressed',+b.dataset.l===s.len);
+ if(!busy)$('save').lastChild.innerHTML=`MP3を保存<br><small>長さ ${fmt(s.b-s.a)}</small>`;
+}
+new ResizeObserver(draw).observe(cv);document.fonts?.ready.then(draw);
+function change(o){if(busy)return;const s=cur.set,G=Math.min(.2,buf.duration);Object.assign(s,o);
+ if('a'in o)s.a=near(s.a,0,s.b-G);if('b'in o)s.b=near(s.b,s.a+G,buf.duration);
+ cur.blob=null;say('');$('next').hidden=true;const p=!!node;if(p)stop();head='a'in o?s.a:near(head,s.a,s.b);if(p&&!('b'in o)&&!drag)start();draw()}
+cv.addEventListener('pointerdown',e=>{if(!buf||busy||e.button)return;const x=e.offsetX,s=cur.set,da=Math.abs(x-(X(s.a)-8)),db=Math.abs(x-(X(s.b)+8)),k=da<30||db<30?(da<db?'a':'b'):'h';drag={k,x,off:k==='h'?0:X(s[k])-x,play:!!node};cv.setPointerCapture(e.pointerId);if(node)stop();move(e)});
+function move(e){if(!drag)return;const t=T(e.offsetX+drag.off);if(drag.k==='h'){head=near(t,cur.set.a,cur.set.b);draw()}else change({[drag.k]:t})}
+cv.addEventListener('pointermove',move);
+for(const n of['pointerup','pointercancel'])cv.addEventListener(n,()=>{const d=drag;drag=null;if(d?.play)start()});
+/* つまみを横に動かすとき、画面がいっしょに動かないように */
+cv.addEventListener('touchstart',e=>{if(drag&&drag.k!=='h')e.preventDefault()},{passive:false});
+all('[data-a]').forEach(b=>b.onclick=()=>change({a:cur.set.a+ +b.dataset.a}));
+all('[data-b]').forEach(b=>b.onclick=()=>change({b:cur.set.b+ +b.dataset.b}));
+$('ha').onclick=()=>change({a:head});$('hb').onclick=()=>change({b:head});
+all('[data-o]').forEach(b=>b.onclick=()=>change({[b.dataset.o]:!cur.set[b.dataset.o]}));
+for(const n of[1,3,5,8]){const b=document.createElement('button');b.type='button';b.dataset.l=n;b.textContent=n+'秒';b.onclick=()=>change({len:n});$('sec').append(b)}
+$('reset').onclick=()=>change({a:0,b:buf.duration,fin:false,fout:false,even:false,len:3});
+$('name').oninput=()=>{cur.title=$('name').value.trim()||'音源';chips()};$('name').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
+
+/* ---- MP3にして保存 ---- */
+let dl=null;if(window.claude?.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
+async function encode(on){
+ const s=cur.set,A=Math.round(s.a*RATE),B=Math.min(buf.length,Math.round(s.b*RATE)),n=buf.numberOfChannels,src=[...Array(n)].map((_,i)=>buf.getChannelData(i)),ch=n>1?2:1,[fi,fo]=lens(),w=new Worker('enc.js');
+ const ask=(m,t)=>new Promise((ok,ng)=>{w.onmessage=e=>e.data.err?ng(new Error(e.data.err)):ok(e.data);w.onerror=e=>ng(new Error(e.message||'worker'));w.postMessage(m,t||[])});
+ try{
+  await ask({start:1,ch,rate:RATE});const N=1152*200;
+  for(let p=A;p<B;p+=N){
+   const L=Math.min(N,B-p),pcm=[];
+   for(let c=0;c<ch;c++){const o=new Float32Array(L),x=src[c],mid=n>=5?src[2]:null;for(let i=0;i<L;i++){let v=x[p+i];if(mid)v=(v+mid[p+i]*.7)*.7;if(s.even)v=soft(v*gain);if(fi||fo){const t=(p+i)/RATE;if(fi&&t<s.a+fi)v*=(t-s.a)/fi;if(fo&&t>s.b-fo)v*=Math.max(0,(s.b-t)/fo)}o[i]=v}pcm.push(o)}
+   await ask({pcm},pcm.map(o=>o.buffer));on((p+L-A)/(B-A));
+  }
+  return(await ask({end:1})).blob;
+ }finally{w.terminate()}
+}
+$('save').onclick=async()=>{
+ if(!buf||busy)return;stop();draw();busy=true;$('save').disabled=true;const it=cur,bar=$('save').firstChild,lab=$('save').lastChild;say('');
+ try{
+  if(!it.blob){lab.textContent='MP3にしています…';it.blob=await encode(p=>bar.style.width=p*100+'%')}
+  const file=(it.title.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,80)||'音源')+'.mp3';lab.textContent='保存しています…';
+  if(window.claude?.use){if(!dl)throw err('nodl');await dl.save({filename:file,data:it.blob})}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(it.blob);a.download=file;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+  it.done=true;chips();say(`できました（${(it.blob.size/1048576).toFixed(1)}MB）`);
+  const n=items.find(x=>!x.done);$('next').hidden=!n;if(n){$('next').textContent='次の曲へ：'+(n.title.length>16?n.title.slice(0,16)+'…':n.title);$('next').onclick=()=>pick(n)}
+ }catch(e){console.error(e);say(e.c==='nodl'?'まだ保存の準備ができていません。少し待って、もう一度おしてください。':e?.code==='declined'?'保存をやめました。':e?.code==='host_unavailable'?'このアプリでは保存できません。ブラウザで開いてください。':'保存できませんでした。もう一度おしてください。')}
+ finally{busy=false;$('save').disabled=false;bar.style.width=0;draw()}
+};
+
+/* ---- 入れ方 ---- */
+$('file').onchange=e=>{add(e.target.files);e.target.value=''};
+for(const n of['dragover','dragleave','drop'])addEventListener(n,e=>{e.preventDefault();$('drop').classList.toggle('on',n==='dragover');if(n==='drop')add(e.dataTransfer.files)});
+/* おためしの曲（ここでつくった短いメロディ） */
+$('try').onclick=()=>{const it={title:'おためしの曲',make(){
+ const B=.32,m=[0,4,7,12,11,7,9,5,7,4,5,2,4,0,2,7,0,4,7,12,14,12,9,12,11,7,9,11,12,7,12,12],D=m.length*B+1.5,b=new AudioBuffer({length:RATE*D|0,numberOfChannels:2,sampleRate:RATE});
+ const L=b.getChannelData(0),R=b.getChannelData(1);
+ m.forEach((n,i)=>{const put=(f,g,d,pan)=>{const s=i*B*RATE|0,e=Math.min(L.length,s+d*RATE);for(let j=s;j<e;j++){const t=(j-s)/RATE,v=g*Math.min(1,t*200)*Math.exp(-t*4)*(Math.sin(6.2832*f*t)+.35*Math.sin(12.566*f*t));L[j]+=v*(1-pan);R[j]+=v*pan}};put(523.25*2**(n/12),.32,1.2,.55);if(i%4===0)put(130.81*2**([0,5,7,0][i/4%4]/12),.42,1.5,.4)});return b}};items.push(it);pick(it)};
+icon();
+}
+</script>
+</body>
+</html>
