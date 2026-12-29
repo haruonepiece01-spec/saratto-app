@@ -662,7 +662,7 @@
   .favb path,.mfav path,.favj path,.favt path{fill:none;stroke:#7b827e;stroke-width:2.2;stroke-linejoin:round}
   .favb.on path,.mfav.on path,.favj path,.favt path{fill:#E5484D;stroke:#E5484D}
   .favb:focus-visible,.mfav:focus-visible,.favj:focus-visible{outline:3px solid var(--green);outline-offset:1px;border-radius:999px}
-  /* ハートの横の数（これまでに入れた人の数）。記録用のGASが6人から返すので、それまでは出ない */
+  /* ハートの横の数（これまでに入れた人の数）。1人から出す。何人から返すかは、記録用シートの「設定」B2 */
   .favb .fn{position:absolute;right:23px;top:50%;height:22px;margin-top:-13px;padding:0 17px 0 8px;border-radius:11px 0 0 11px;background:rgba(255,255,255,.96);box-shadow:0 1px 4px rgba(0,0,0,.2);color:#C4343A;font:800 12px/22px "Noto Sans JP",sans-serif;text-decoration:none;white-space:nowrap}
   .favb .fn:empty,.mfav .fn:empty{display:none}
   .favb svg{position:relative}
@@ -1444,7 +1444,10 @@ var APPS = DATA.apps || [];
     var FLOOR = { total: 1900, copy: {"todofuken":20,"shukudai":34,"furikaeri":7,"try_sakkyoku":74,"try_todofuken":49,"try_rekishi":46,"try_tokei":29,"try_kazu1000":7,"try_ookinakazu":13,"try_tsuki":13,"try_shosu3":16,"try_hako":10,"try_chiso":6} };
     var live = false;
     function paint(r, kind){
-      COUNTS = { copy: r.copy || {} };
+      // お気に入り（fav_）は1人から、「○人の先生が利用」などは今までどおり6人から出す
+      var cp = r.copy || {}, keep = {};
+      Object.keys(cp).forEach(function(k){ if (k.indexOf("fav_") === 0 || cp[k] > 5) keep[k] = cp[k]; });
+      COUNTS = { copy: keep };
       applyCounts();
       var html = kind === "floor" ? "合計 <b>" + r.total + "</b>人以上" : "今週 <b>" + r.week + "</b>人<u style=\"text-decoration:none\"> ・ </u> 合計 <b>" + r.total + "</b>人";
       box.innerHTML = html; box.className = "visits on";
