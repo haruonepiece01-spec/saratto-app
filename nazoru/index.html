@@ -90,7 +90,7 @@ dialog h2{font-size:30px}
 .tb{overflow-x:auto;padding:2px 2px 8px;direction:rtl;scrollbar-width:thin}.tb>div{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(58px,1fr);gap:7px;min-width:min-content}
 .tb .hd{background:var(--g);border-color:var(--g);color:#fff;padding:0;min-height:46px;font-size:17px;direction:ltr;border-radius:12px}.tb .hd.al{background:#f3bf34;border-color:#f3bf34;color:#523300}
 .tb .t{width:100%;direction:ltr}.t.y .g{width:47%;display:inline-block}.t.y{display:flex;align-items:center;justify-content:center;gap:0}.t.y .g+.g{width:44%}
-.tb i{display:block}.gp{border:3px solid var(--gl);border-radius:20px;padding:12px;margin-bottom:12px}.gp p{font-size:16px;margin-bottom:8px;word-break:keep-all}.wl{display:flex;flex-wrap:wrap;gap:8px}.wl button{font-size:20px;padding:6px 18px}.wl .ok{background:var(--g2);border-color:var(--gl)}.wl .ok::before{content:"○ ";color:#d9381e}
+.tb i{display:block}.gp{border:3px solid var(--gl);border-radius:20px;padding:12px;margin-bottom:12px}.gp p{font-size:16px;margin-bottom:8px;word-break:keep-all}.gh{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin-bottom:10px}.gh span{color:var(--sub);font-size:15px;flex:1 0 auto}.gh .go{min-height:46px;font-size:17px;padding:4px 20px}.wl{display:flex;flex-wrap:wrap;gap:8px}.wl button{font-size:21px;padding:6px 16px;display:flex;align-items:center;gap:8px}.wl .pic{width:44px;height:44px}.wl .ok{background:var(--g2);border-color:var(--gl)}.wl .ok::before{content:"○ ";color:#d9381e}
 .cards .pic{width:88%}.cards button{display:grid;place-items:center}
 @media(max-width:700px){.pop{gap:10px;padding:8px}.pop.low{padding-bottom:12px}.pop.low button{font-size:16px;min-height:56px;padding:6px 13px;border-width:4px;box-shadow:0 0 0 3px var(--g),0 6px 14px rgba(30,40,34,.3)}.tb>div{grid-auto-columns:54px;gap:6px}}
 /* まんなかに出る 大きなボタン */
@@ -102,8 +102,8 @@ dialog h2{font-size:30px}
 .t-n{--g:#c75a08;--g2:#fff0e0;--gl:#f0b98a}.t-h{--g:#2e8b57;--g2:#e6f4ea;--gl:#8fcaa5}.t-k{--g:#1f6fb5;--g2:#e5f1fb;--gl:#93c0e6}
 .top{background:#fff}.pt b{color:var(--o)}.pt{align-items:center}
 .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}.tabs button{font-size:clamp(17px,2.6vw,24px);padding:8px 4px;min-height:58px;border-color:var(--gl);background:var(--g2);color:var(--g)}.tabs .on{background:var(--g);border-color:var(--g);color:#fff}
-.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px;border-color:var(--gl);border-radius:22px;line-height:1.35}
-.cs b{font-size:clamp(20px,2.7vw,27px);color:var(--g);font-weight:900}.cs span{font-size:15px;font-weight:700;word-break:keep-all}.cs em{font-style:normal;font-size:15px;background:var(--g2);border-radius:99px;padding:2px 14px;margin-top:6px}
+.cs{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.cs.f4{grid-template-columns:repeat(4,1fr)}@media(max-width:1000px){.cs.f4{grid-template-columns:1fr 1fr}}.cs button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 12px;border-color:var(--gl);border-radius:22px;line-height:1.35}
+.cs b{font-size:clamp(20px,2.7vw,27px);color:var(--g);font-weight:900;word-break:keep-all}.cs span{font-size:15px;font-weight:700;word-break:keep-all}.cs em{font-style:normal;font-size:15px;background:var(--g2);border-radius:99px;padding:2px 14px;margin-top:6px}
 .cs .im{height:92px;display:flex;align-items:center;justify-content:center;gap:4px}.cs .im svg{width:78px;height:78px}
 .md{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:900;border:3px dashed #c9c3b6;color:#8a857b;line-height:1.1}.md.m1{background:#c97f45;color:#fff;border:0}.md.m2{background:#c3ccd6;border:0;color:#2b3640}.md.m3{background:#f3bf34;border:0;color:#523300}.md.m4{background:#a9def5;border:0;color:#17395e;font-size:12px}
 .pt span+span{background:#fff3d1;border-radius:99px;padding:2px 16px}
@@ -121,7 +121,7 @@ dialog h2{font-size:30px}
 .fr{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px;text-align:center}.fr .pic{height:auto;aspect-ratio:1}
 .stq{display:flex;flex-wrap:wrap;gap:2px;max-width:210px}.stq .pic{width:62px;height:62px}
 .meter{flex:1;min-width:110px;font-size:14px;line-height:1.4}.meter .pb{margin:3px 0}.stars path{animation:pp .5s cubic-bezier(.3,1.7,.5,1) both;transform-box:fill-box;transform-origin:50% 50%}
-@media(max-width:760px){.cs{grid-template-columns:1fr;gap:10px}.cs button{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:0 14px;align-items:center}.cs .im{grid-row:1/4;height:76px;width:120px}.cs .im svg{width:58px;height:58px}.cs em{justify-self:start;margin-top:3px}.ms{font-size:11px}.ms .md{width:38px;height:38px;font-size:12px}.stq{max-width:none;justify-content:center}.stq .pic{width:42px;height:42px}}
+@media(max-width:760px){.cs,.cs.f4{grid-template-columns:1fr;gap:10px}.cs button{display:grid;grid-template-columns:auto 1fr;text-align:left;gap:0 14px;align-items:center}.cs .im{grid-row:1/4;height:76px;width:120px}.cs .im svg{width:58px;height:58px}.cs em{justify-self:start;margin-top:3px}.ms{font-size:11px}.ms .md{width:38px;height:38px;font-size:12px}.stq{max-width:none;justify-content:center}.stq .pic{width:42px;height:42px}}
 @media(max-height:760px) and (orientation:landscape){.side{gap:8px}.say{min-height:64px;font-size:18px}.stq .pic{width:48px;height:48px}}
 </style>
 </head>
@@ -140,8 +140,12 @@ const HROW=[...COL.slice(0,9).map(l=>l.replace(/ /g,'')),'わをん'];
 const DK={h:['がぎぐげご','ざじずぜぞ','だぢづでど','ばびぶべぼ','ぱぴぷぺぽ'],k:['ガギグゲゴ','ザジズゼゾ','ダヂヅデド','バビブベボ','パピプペポ']};
 const SM={h:'ゃゅょっ',k:'ャュョッ'},YO={h:'きしちにひみりぎじびぴ',k:'キシチニヒミリギジビピ'};
 const ZU={h:[...COL],k:['アイウエオ','カキクケコ','サシスセソ','タチツテト','ナニヌネノ','ハヒフヘホ','マミムメモ','ヤ ユ ヨ','ラリルレロ','ワ   ヲ','ン    ']};
-const UNIT={h:[['ちいさい「っ」',['きって','らっぱ','ねっこ','はっぱ','せっけん','しっぽ']],['のばす おと',['おかあさん','おにいさん','ふうせん','おねえさん','おとうさん','とけい']],['のばすとき「お」と かく ことば',['おおかみ','こおり','おおきい','とおい','ほのお','とおる']]],
- k:[['ちいさい「ッ」',['コップ','ロケット','ベッド','サッカー','ロボット','トラック']],['のばす おとは「ー」',['ケーキ','ボール','スキー','カレー','ノート','スーパー']]]};
+const UNIT={h:[['ちいさい「っ」',['きって','らっぱ','ねっこ','はっぱ','せっけん','しっぽ']],
+ ['ちいさい「ゃ」',['おちゃ','でんしゃ','かぼちゃ','おもちゃ','ひゃく','じてんしゃ']],['ちいさい「ゅ」',['りゅう','きゅうり','しゅくだい','まんじゅう','じゅんばん','ぎゅうにゅう']],['ちいさい「ょ」',['きんぎょ','りょうり','ちょうちょ','びょういん','としょかん','きょうしつ']],
+ ['のばす おと',['おかあさん','おにいさん','ふうせん','おねえさん','おとうさん','とけい']],['のばすとき「お」と かく ことば',['おおかみ','こおり','おおきい','とおい','ほのお','とおる']]],
+ k:[['ちいさい「ッ」',['コップ','ロケット','ベッド','サッカー','ロボット','トラック']],
+ ['ちいさい「ャ」',['シャツ','ジャム','キャベツ','キャンプ','チャイム','シャワー']],['ちいさい「ュ」',['ジュース','リュック','シューズ','ニュース','シュート','チューリップ']],['ちいさい「ョ」',['チョコ','チョーク','ショベル','ジョギング','チョッキ']],
+ ['のばす おとは「ー」',['ケーキ','ボール','スキー','カレー','ノート','スーパー']]]};
 const yoon=t=>[...YO[t]].map(c=>[...SM[t].slice(0,3)].map(y=>c+y));
 const TYPE={n:{t:'すうじ',l:NUM,rows:['01234','56789'],rn:['0 から 4','5 から 9']},h:{t:'ひらがな',l:[...KANA,...DK.h.join(''),...SM.h]},k:{t:'カタカナ',l:[...KATA,...DK.k.join(''),...SM.k]}};
 for(const t of 'hk')TYPE[t].goal=[...TYPE[t].l.filter(c=>!SM[t].includes(c)),...yoon(t).flat(),SM[t][3]]; // 書けたら○の数
@@ -444,7 +448,8 @@ function home(){
   const T=TYPE[S.t],m=medal(S.p),nx=MED[m+1],b=m<0?0:MED[m][0],ms=misses(),got=callList().filter(w=>S.w[w]).length;
   app.innerHTML=`<header class="top"><div><h1>さらっと なぞりがき</h1><div class="pt"><span>むらの なかま <b>${total()+S.f}</b></span><span><b>${S.p}</b> てん</span></div></div></header>${village()}
   <main class="wrap"><div class="tabs">${Object.keys(TYPE).map(k=>`<button class="t-${k} ${k===S.t?'on':''}" data-t="${k}" aria-pressed="${k===S.t}">${TYPE[k].t}</button>`).join('')}</div>
-  <div class="cs"><button id="c1"><span class="im">${T.l.slice(S.t==='n'?1:0,S.t==='n'?3:2).map(glyph).join('')}</span><b>れんしゅう</b><span>かきじゅんを おぼえよう</span><em>○ ${T.goal.filter(c=>S.r[c]==='o').length} / ${T.goal.length}</em></button>
+  <div class="cs ${S.t==='n'?'':'f4'}"><button id="c1"><span class="im">${T.l.slice(S.t==='n'?1:0,S.t==='n'?3:2).map(glyph).join('')}</span><b>れんしゅう</b><span>かきじゅんを おぼえよう</span><em>○ ${T.goal.filter(c=>S.r[c]==='o').length} / ${T.goal.length}</em></button>
+  ${S.t==='n'?'':`<button id="cw"><span class="im wd2">${[...(S.t==='h'?'きゃ':'キャ')].map(glyph).join('')}</span><b>ことばで れんしゅう</b><span>ちいさい じや、のばす おと</span><em>○ ${UNIT[S.t].flatMap(x=>x[1]).filter(w=>S.r[w]==='o').length} / ${UNIT[S.t].flatMap(x=>x[1]).length}</em></button>`}
   <button id="c2"><span class="im">${{n:pic('いぬ')+pic('いぬ')+pic('いぬ'),h:pic('あり')+pic('つくえ'),k:pic('ケーキ')+pic('ライオン')}[S.t]}</span><b>むらに よぼう</b><span>${S.t==='n'?'かぞえて、すうじを かこう':'なまえを かくと、やって くるよ'}</span><em>${S.t==='n'?`${NUM.filter(c=>S.q[c]).length} / 9`:`${got} / ${callList().length} しゅるい`}</em></button>
   <button id="c3"><span class="im">${sv(kai(S.f),'dark')}${sv(kai(S.f+1),'dark')}</span><b>ぼうけん</b><span>ていねいに かいて、ともだちを つくろう</span><em>ともだち ${S.f}</em></button></div>
   ${ms.length?`<button class="again" id="ag" style="margin:14px 0 0">まちがえた じを もういちど（${ms.length}）</button>`:''}
@@ -452,7 +457,7 @@ function home(){
   <div class="foot"><button id="tc">先生用</button><span>書き順の線：<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）をもとに一部を直しました</span></div></main>`;
   bindVillage();
   app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{S.t=b.dataset.t;save();const y=scrollY;home();scrollTo(0,y)});
-  $('#c1').onclick=drill;$('#c2').onclick=calls;$('#c3').onclick=quest;
+  $('#c1').onclick=drill;if($('#cw'))$('#cw').onclick=wordsPage;$('#c2').onclick=calls;$('#c3').onclick=quest;
   const ag=$('#ag');if(ag)ag.onclick=()=>open(ms[0],{l:ms,u:ms[0],ui:0});
   $('#tc').onclick=teacher;scrollTo(0,0);
 }
@@ -471,16 +476,23 @@ function drill(){
   const T=TYPE[S.t],t=S.t,g=l=>l.map(x=>x[0]);let h;
   if(t==='n')h=`<div class="rows">${T.rows.map((w,i)=>`<section class="row"><button class="go" data-l="${[...w].join(',')}">${T.rn[i]}<small>○ ${[...w].filter(c=>S.r[c]==='o').length} / 5</small></button><div>${[...w].map(tile).join('')}</div></section>`).join('')}</div>`;
   else{const z=ZU[t].map(l=>[...l]),d=DK[t].map(l=>[...l]),y=yoon(t);
-    h=table(z,g(z))+(t==='k'?`<div class="gp" style="display:flex;align-items:center;gap:14px"><div style="width:64px">${tile('ー')}</div><p style="margin:0">のばす ぼう</p></div>`:'')
+    h=table(z,g(z))
     +'<div class="sec"><h2>てんてん「゛」と まる「゜」</h2></div>'+table(d,g(d))
     +`<div class="sec"><h2>ちいさい「${SM[t][0]}・${SM[t][1]}・${SM[t][2]}」</h2></div>`+table(y,g(y))
-    +'<div class="sec"><h2>ことばで れんしゅう</h2></div>'+UNIT[t].map(([p,l])=>`<section class="gp"><p>${p}</p><div class="wl">${l.map(w=>`<button class="${S.r[w]==='o'?'ok':''}" data-u="${w}">${w}</button>`).join('')}</div></section>`).join('')}
+    +`<div class="gp" style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:14px">${(t==='k'?[['ッ','ちいさい「ッ」'],['ー','のばす ぼう']]:[['っ','ちいさい「っ」']]).map(([c,p])=>`<div style="width:72px">${tile(c)}</div><p style="margin:0 18px 0 0">${p}</p>`).join('')}</div>`}
   sheet(drill,`${T.t}の れんしゅう`,t==='n'?'じを おして かこう':'うえの いろの ボタンで 1れつ まとめて',h);
   app.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{const l=b.dataset.l.split(',');open(l[0][0],{l,u:l[0],ui:0})});
-  app.querySelectorAll('.t').forEach(b=>b.onclick=()=>{const c=b.dataset.c,l=c==='ー'?[c]:[...ZU[t]||[],...DK[t]||[]].map(x=>[...x].filter(y=>y!==' ')).concat(t==='n'?T.rows.map(x=>[...x]):yoon(t)).find(x=>x.includes(c));open(c[0],{l,u:c,ui:0})});
-  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const w=b.dataset.u,l=UNIT[t].find(x=>x[1].includes(w))[1];open(w[0],{l,u:w,ui:0})});
+  app.querySelectorAll('.t').forEach(b=>b.onclick=()=>{const c=b.dataset.c,l='ーっッ'.includes(c)?[c]:[...ZU[t]||[],...DK[t]||[]].map(x=>[...x].filter(y=>y!==' ')).concat(t==='n'?T.rows.map(x=>[...x]):yoon(t)).find(x=>x.includes(c));open(c[0],{l,u:c,ui:0})});
 }
-/* コース2 むらに よぼう */
+/* コース2 ことばで れんしゅう */
+function wordsPage(){
+  const t=S.t;
+  sheet(wordsPage,'ことばで れんしゅう','ことばを おして、1じずつ かこう',UNIT[t].map(([p,l],i)=>{const k=l.filter(w=>S.r[w]==='o').length;return `<section class="gp"><div class="gh"><h2>${p}</h2><span>${k===l.length?'★ ぜんぶ ○':`○ ${k} / ${l.length}`}</span><button class="go" data-g="${i}">まとめて</button></div><div class="wl">${l.map(w=>`<button class="${S.r[w]==='o'?'ok':''}" data-u="${w}">${PIC[w]?pic(w):''}${w}</button>`).join('')}</div></section>`}).join(''));
+  const go=(l,w)=>open(w[0],{l,u:w,ui:0});
+  app.querySelectorAll('[data-u]').forEach(b=>b.onclick=()=>{const w=b.dataset.u;go(UNIT[t].find(x=>x[1].includes(w))[1],w)});
+  app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const l=UNIT[t][b.dataset.g][1];go(l,l.find(w=>S.r[w]!=='o')||l[0])}); // まだの ことばから
+}
+/* コース3 むらに よぼう */
 const byLen=a=>[...a].sort((x,y)=>x.length-y.length);
 const LONG=['ふうせん','ひこうき'];
 const GROUP={h:[['かんたん',byLen([...WORDS.map(w=>w[0]),...THING].filter(w=>!LONG.includes(w)))],['てんてん・まる',byLen(HD)],['ちいさい じ',byLen(HS)],['のばす おと',byLen([...HN,...LONG])]],k:[['かんたん',KW.filter(w=>!w.includes('ー'))],['のばす ぼう「ー」',KW.filter(w=>w.includes('ー'))],['てんてん・まる',KD],['ちいさい じ',KS]]};
@@ -493,7 +505,7 @@ function calls(){
   sheet(calls,'むらに よぼう','えの なまえを かくと、むらに くるよ',GROUP[S.t].map(([h,l])=>`<div class="sec"><h2>${h}</h2><span>${l.filter(w=>S.w[w]).length} / ${l.length}</span></div><div class="cards">${l.map(w=>`<button class="${S.w[w]?'has':''}" data-p="${w}" aria-label="${w}">${pic(w)}${S.w[w]?`<i>${S.w[w]}</i>`:''}</button>`).join('')}</div>`).join(''));
   app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>call(b.dataset.p));
 }
-/* コース3 ぼうけん */
+/* コース4 ぼうけん */
 const PLACE=[['もり','#d3ecc4','きのこ'],['うみ','#c5e8f7','かに'],['やま','#dfe6d0','やま'],['そら','#d9ecff','ゆき'],['うちゅう','#d9d3f2','ほし']],NEED=10;
 function quest(){
   const n=S.a[S.t],at=n%5,lap=(n/5|0)+1;
