@@ -1447,26 +1447,33 @@ var APPS = DATA.apps || [];
     // 人数を表示する。届かなかったときも空にしないよう、前回の数（なければ目安の数）を先に出しておく
     var FLOOR = { total: 1900, copy: {"todofuken":20,"shukudai":34,"furikaeri":7,"try_sakkyoku":74,"try_todofuken":49,"try_rekishi":46,"try_tokei":29,"try_kazu1000":7,"try_ookinakazu":13,"try_tsuki":13,"try_shosu3":16,"try_hako":10,"try_chiso":6} };
     var live = false;
+    // 「今月」は毎月1日からの人数（2027年1月1日から。それまでは「今週」のまま）。日付は日本時間で見る
+    function nowYm(){ return new Date(Date.now() + 9 * 3600000).toISOString().slice(0, 7); }
+    function span(r){
+      var ym = nowYm();
+      if (ym < "2027-01") return r.week >= 0 ? "今週 <b>" + r.week + "</b>人" : "";
+      return r.ym === ym && r.month >= 0 ? "今月 <b>" + r.month + "</b>人" : "";
+    }
     function paint(r, kind){
       // お気に入り（fav_）は1人から、「○人の先生が利用」などは今までどおり6人から出す
       var cp = r.copy || {}, keep = {};
       Object.keys(cp).forEach(function(k){ if (k.indexOf("fav_") === 0 || cp[k] > 5) keep[k] = cp[k]; });
       COUNTS = { copy: keep };
       applyCounts();
-      var html = kind === "floor" ? "合計 <b>" + r.total + "</b>人以上" : "今週 <b>" + r.week + "</b>人<u style=\"text-decoration:none\"> ・ </u> 合計 <b>" + r.total + "</b>人";
+      var html = kind === "floor" ? "合計 <b>" + r.total + "</b>人以上" : (span(r) ? span(r) + "<u style=\"text-decoration:none\"> ・ </u> " : "") + "合計 <b>" + r.total + "</b>人";
       box.innerHTML = html; box.className = "visits on";
       var vt = $("visitsTop"); if (vt) { vt.innerHTML = html; vt.className = "visits-top on"; }
     }
     (function(){
       var c = null;
       try { c = JSON.parse(localStorage.getItem("hako_cnt") || "null"); } catch (e) {}
-      if (c && c.total > 0 && c.week >= 0) paint(c, "cache"); else paint(FLOOR, "floor");
+      if (c && c.total > 0) paint(c, "cache"); else paint(FLOOR, "floor");
     })();
     function got(r){
       if (!r || !r.ok || !(r.total > 0)) return false;
       live = true;
       paint(r, "live");
-      try { localStorage.setItem("hako_cnt", JSON.stringify({ week: r.week, total: r.total, copy: r.copy || {} })); } catch (e) {}
+      try { localStorage.setItem("hako_cnt", JSON.stringify({ week: r.week, month: r.month, ym: r.ym, total: r.total, copy: r.copy || {} })); } catch (e) {}
       return true;
     }
     function show(r){
