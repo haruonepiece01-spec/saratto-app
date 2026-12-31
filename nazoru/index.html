@@ -668,7 +668,7 @@ function join(a){
   stop();cur.ph=3;$('#bg').innerHTML=$('#hd').innerHTML='';const e=$('#st2');if(e)e.innerHTML='';
   $('#wr').innerHTML=`<g class="pp"><svg x="22" y="3" width="65" height="65">${sv(kai(a.id))}</svg></g><text x="54.5" y="79" text-anchor="middle" font-size="11" font-weight="900" fill="#2b2a28" font-family="Zen Maru Gothic,sans-serif">${kaiName(a.id)}</text>`;
   say(`「${kaiName(a.id)}」と ともだちに なったよ！ ★${a.st}こ`);
-  btns('',{});const me=cur;timer=setTimeout(()=>{if(cur===me)pop('<button id="ot">つぎの ぼうけん</button><button class="go" id="mr">むらを みる</button>',{ot:quest,mr:home},1)},900);
+  btns('',{});const me=cur;timer=setTimeout(()=>{if(cur===me)pop('<button id="ot">つぎへ いく</button><button class="go" id="mr">むらを みる</button>',{ot:quest,mr:home},1)},900);
 }
 home();
 })();
