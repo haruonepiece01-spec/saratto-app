@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <title>さらっと なぞりがき（1ねん）</title>
-<meta name="claude:search" content="1年生向けの、ひらがな46字と数字0〜9の書き順練習アプリ。書き順の動きを見て、線をなぞり、最後はお手本なしで自分で書く。書いた字に目と手足が生えて動きだし、「もじの むら」に住む。「い」と「ぬ」のように字がそろうと、犬や月などがやってくる。明るい空と草原の画面。">
+<meta name="claude:search" content="1年生向けの、ひらがなと数字の書き順練習アプリ。ありの絵をえらび、「あ」「り」と名前を書くと、書いた字がありに変わって村にやってくる。何度も書くと村のなかまがふえる。書き順は、見る・なぞる・じぶんで書くの順に、1画ずつたしかめる。明るい空と草原の画面。">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="ひらがな46字と数字0〜9の書き順を、見て・なぞって・じぶんで書く、1年生の練習アプリ。">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
@@ -23,7 +23,7 @@ button:focus-visible{outline:4px solid #2470c8;outline-offset:2px}
 h1{font-size:clamp(24px,4.4vw,36px);line-height:1.2;font-weight:900}
 .pt{display:flex;gap:18px;font-weight:900;font-size:18px}.pt b{font-size:26px;color:#1f6e42}
 .wrap{padding:16px 16px 28px}
-.sec{display:flex;align-items:baseline;gap:14px;margin:18px 0 10px}.sec:first-child{margin-top:0}
+.sec{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 14px;margin:18px 0 10px}.sec:first-child{margin-top:0}
 h2{font-size:22px;font-weight:900}.sec span{color:var(--sub);font-size:15px}
 .t{padding:0;min-height:0;aspect-ratio:1;position:relative;display:grid;place-items:center;border-radius:14px}
 .t.ok{background:var(--g2);border-color:#8fcaa5}.t.ng{background:#fff6cf;border-color:#f0cf5b}
@@ -75,11 +75,14 @@ dialog .r{display:flex;gap:10px;justify-content:center;margin-top:14px}
 .mura .bg{position:absolute;right:12px;top:12px;z-index:3;min-height:46px;border-color:var(--ink);padding:4px 16px}
 .emp{position:absolute;left:0;right:0;top:32%;text-align:center;font-size:clamp(18px,2.6vw,26px);font-weight:900;padding:0 20px;pointer-events:none;word-break:keep-all}
 .pic{display:block;width:100%;height:100%}.dark g,.dark g *{fill:#33506b!important;stroke:#33506b!important}
-.al .bd{animation:hp 1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}.al .lg{transform-box:fill-box;transform-origin:50% 0;animation:lg .36s ease-in-out infinite alternate}.al .l2{animation-direction:alternate-reverse}
-@keyframes lg{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
-.go2{animation:wk 1.5s ease-in both}@keyframes wk{to{transform:translateX(150px)}}
-.wd{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:6px;font-size:26px}.wd svg{width:64px;height:64px;flex:0 1 64px}
-.gs{width:min(230px,52vw);margin:4px auto;animation:gs .8s cubic-bezier(.3,1.6,.5,1) both}@keyframes gs{from{transform:scale(.1) rotate(-14deg);opacity:0}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:10px}
+.cards button{padding:8px 6px 6px;position:relative;font-size:21px;line-height:1.2}.cards .pic{width:78%;height:auto;aspect-ratio:1;margin:0 auto 4px}.cards .has{background:var(--g2);border-color:#8fcaa5}
+.cards i{position:absolute;right:-5px;top:-7px;background:var(--o);color:#fff;font-style:normal;font-size:16px;border-radius:99px;padding:1px 10px}
+.st2{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.st2>.pic{width:86px;height:86px}.st2 span{width:46px;aspect-ratio:1;border:3px dashed var(--line);border-radius:10px;display:grid;place-items:center;color:#b5afa3;font-size:22px}.st2 .on{border:3px solid var(--o);color:var(--ink)}.st2 .dn{border:3px solid #8fcaa5;background:var(--g2)}.st2 span svg{width:100%}
+.mura .bb svg{width:38px!important;height:38px!important;flex:none;animation:none!important}.bb:has(svg){display:flex}
+.fu{animation:fu 1s .7s ease-in both}@keyframes fu{70%{opacity:1}to{transform:translate(var(--x),0) scale(.15);opacity:0}}
+.pp{transform-box:fill-box;transform-origin:50% 60%;animation:pp .8s cubic-bezier(.3,1.7,.5,1) both}@keyframes pp{from{transform:scale(0) rotate(-20deg)}}
+@media(max-width:700px),(orientation:portrait){.st2{grid-column:1/-1;justify-content:center}.st2>.pic{width:56px;height:56px}.st2 span{width:40px}.say{min-height:44px}.box{width:min(100%,calc(100dvh - 300px))}}
 dialog h2{font-size:30px}
 @media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important}}
 </style>
@@ -97,12 +100,12 @@ const $=s=>document.querySelector(s),app=$('#app'),dlg=$('#dlg');
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 
 /* ---------- きろく（この端末の中だけ） ---------- */
-const KEY='saratto_nazoru_easy_v2';
-// r:できばえ（o／n）　v:書いた線　o:むらに来た順　w:来たもの
-let S={r:{},v:{},o:[],w:[]};
+const KEY='saratto_nazoru_easy_v3';
+// r:できばえ（o／n）　v:いちばん新しく書いた線　w:よんだ数　n:書いた数字
+let S={r:{},v:{},w:{},n:[]};
 const okInk=v=>Array.isArray(v)&&v.length&&v.every(p=>Array.isArray(p)&&p.length>1&&p.every(q=>Array.isArray(q)&&q.length===2&&q.every(Number.isFinite)));
-try{const v=JSON.parse(localStorage.getItem(KEY));if(v)for(const c of [...NUM,...KANA])if(okInk((v.v||{})[c])){S.v[c]=v.v[c];S.r[c]=v.r&&v.r[c]==='o'?'o':'n'}
-  if(v){S.o=[...new Set([...(v.o||[]),...Object.keys(S.v)])].filter(c=>S.v[c]);S.w=(v.w||[]).filter(w=>typeof w==='string')}}catch(e){}
+try{const v=JSON.parse(localStorage.getItem(KEY));if(v){for(const c of [...NUM,...KANA])if(okInk((v.v||{})[c])){S.v[c]=v.v[c];S.r[c]=v.r&&v.r[c]==='o'?'o':'n'}
+  for(const w in v.w||{})if(v.w[w]>0)S.w[w]=v.w[w]|0;S.n=NUM.filter(c=>(v.n||[]).includes(c))}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
 const misses=()=>[...NUM,...KANA].filter(c=>S.r[c]==='n');
 /* ---------- 線の計算 ---------- */
@@ -187,47 +190,43 @@ const PIC={
 /* ことば, 場所x, 足もとy, 大きさ（むらの広さ 2600×540） */
 const WORDS=[['いぬ',75,318,1],['ねこ',175,318,1],['かめ',950,318,.9],['とり',265,318,.8],['あり',2440,322,.75],['くま',735,318,1.1],['かに',1310,320,.85],['たこ',1405,318,.95],['はな',2260,318,.9],['ほし',2130,130,.8],['つき',1930,150,1.1],['やま',400,262,2.3],['ふね',1125,292,1],['いえ',830,288,1.6],['いけ',1125,322,2],['きのこ',1890,318,.9],['ひよこ',480,318,.75],['すいか',1985,336,.9],['せみ',588,200,.5],['さくら',590,300,1.9],['さる',1700,318,1],['はち',700,130,.6],['ゆき',130,150,1.1],['そり',2165,318,.9],['れもん',2075,322,.75],['わに',1795,318,1.05],['へちま',2530,318,.95],['おしろ',1555,285,2.1],['てんとうむし',2350,320,.7]];
 const pic=(w,x='')=>`<svg viewBox="-2 -2 104 104" class="pic" aria-hidden="true" ${x}><g stroke="${K}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none">${PIC[w]}</g></svg>`;
-S.w=S.w.filter(w=>PIC[w]);
-/* ---------- うごきだす じ ---------- */
+for(const w in S.w)if(!PIC[w])delete S.w[w];
+const CHO=G('M50 46Q24 6 12 24Q4 44 46 54Q10 58 20 78Q32 92 50 60Q68 92 80 78Q90 58 54 54Q96 44 88 24Q76 6 50 46z','#ffd9f0')+E(28,33,6,6,'#ff8fc4')+E(72,33,6,6,'#ff8fc4')+E(50,56,4,18,'#6b4a5e')+G('M48 40L40 24M52 40L60 24');
+const cho=`<svg viewBox="0 0 100 100" class="pic" aria-hidden="true"><g stroke="${K}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none">${CHO}</g></svg>`;
 const CL=['#d6453d','#2470c8','#2e8b57','#a04bc0','#d9730d','#0f8a8f','#c23a7a','#6a5acd'];
 const all=[...NUM,...KANA],col=c=>CL[(all.indexOf(c)*3)%CL.length];
 const smooth=p=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++)d+=`Q${p[i]} ${((p[i][0]+p[i+1][0])/2).toFixed(1)} ${((p[i][1]+p[i+1][1])/2).toFixed(1)}`;return d+`L${p[p.length-1]}`};
 const lines=(v,c,w)=>v.map(p=>P(smooth(p),c,w)).join('');
-/* 自分の線の上に目と口、はしから手足を出す */
-function live(c,v=S.v[c]){
-  const q=v.flat(),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),cx=(x0+x1)/2,cy=(y0+y1)/2;
-  const best=f=>q.reduce((a,p)=>f(p)<f(a)?p:a),fc=best(p=>dist(p,[cx,y0+(y1-y0)*.38]));
-  const lo=t=>best(p=>-p[1]+Math.abs(p[0]-t)*1.6),a=lo(cx-13),b=lo(cx+13),h1=best(p=>p[0]+Math.abs(p[1]-cy)*.6),h2=best(p=>-p[0]+Math.abs(p[1]-cy)*.6);
-  const st='fill="none" stroke="#2b2a28" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"';
-  let ax=a[0],bx=b[0];if(bx-ax<9){const m=(ax+bx)/2;ax=m-5;bx=m+5}
-  const F=y1+17,eye=x=>`<circle cx="${x}" cy="${fc[1]}" r="7.4" fill="#fff" stroke="#2b2a28" stroke-width="2"/><circle cx="${x+1}" cy="${fc[1]+.6}" r="3.6" fill="#2b2a28"/>`;
-  return `<g class="bd"><path class="lg" d="M${ax} ${a[1]}V${F}h-6" ${st}/><path class="lg l2" d="M${bx} ${b[1]}V${F}h6" ${st}/><path d="M${h1}l-10 -9M${h2}l10 -9" ${st}/>${lines(v,col(c),8)}${eye(fc[0]-7.6)}${eye(fc[0]+7.6)}<path d="M${fc[0]-5} ${fc[1]+11}q5 6 10 0" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M${fc[0]-5} ${fc[1]+11}q5 6 10 0" fill="none" stroke="#2b2a28" stroke-width="2.6" stroke-linecap="round"/></g>`;
-}
-/* まだ来ていないことばのうち、あと少しでそろうもの → [ことば, 次に書く字] */
-function near(c){
-  let b=null,m=9;for(const [w] of WORDS){if(S.w.includes(w)||(c&&!w.includes(c)))continue;const l=[...w].filter(x=>!S.v[x]);if(l.length&&l.length<m&&(c||l.length<w.length)){m=l.length;b=[w,l[0],l.length]}}
-  return b;
-}
+const mine=c=>`<svg viewBox="0 0 109 109" aria-hidden="true">${S.v[c]?lines(S.v[c],col(c),9):''}</svg>`;
+const total=()=>Object.values(S.w).reduce((a,b)=>a+b,0);
 /* ---------- むら ---------- */
 const SCENE=`<svg viewBox="0 0 2600 540" preserveAspectRatio="none" aria-hidden="true"><path fill="#bfe6f7" d="M0 0H2600V540H0z"/><path fill="#fff" opacity=".8" d="M300 90q10-34 50-26q26-34 66-8q44-4 44 34zM1180 120q8-28 42-22q24-28 56-6q38-2 38 28zM2300 96q8-28 42-22q24-28 56-6q38-2 38 28z"/><path fill="#a9d99a" d="M0 236Q330 160 700 232T1400 222T2050 236T2600 214V540H0z"/><path fill="#c3e6a8" d="M0 282Q500 250 1000 284T1900 280T2600 270V540H0z"/><path fill="none" stroke="#efe0b0" stroke-width="30" stroke-linecap="round" d="M-20 344Q500 326 1100 350T2640 346"/><path fill="none" stroke="#8cc66f" stroke-width="4" stroke-linecap="round" d="${[60,340,560,900,1240,1500,1830,2120,2400,2560].map((x,i)=>`M${x} ${400+i*37%110}l-7-14M${x} ${400+i*37%110}v-18M${x} ${400+i*37%110}l7-14`).join('')}"/></svg>`;
 const SKY=['ほし','つき','ゆき','はち','ふね'],BACK=['やま','いえ','いけ','さくら','おしろ'];
+const SHOW=8; // 同じものは、むらに8つまで見せる（数はカードに出る）
 function village(){
-  const at=(x,y,s,h,cl,a,z)=>`<button class="${cl}" ${a} style="left:${x/26}%;top:${y/5.4}%;width:${s/26}%;z-index:${z};--d:-${(x*7%23)/10}s;--t:${2.2+x%7/5}s">${h}</button>`;
-  const g=WORDS.filter(w=>S.w.includes(w[0])).map(([w,x,y,s])=>at(x,y,100*s,pic(w),SKY.includes(w)?'fly':BACK.includes(w)?'':'hop',`data-w="${w}" aria-label="${w}"`,BACK.includes(w)?0:1)).join('');
-  const r=S.o.map((c,i)=>{const k=i%3,x=70+(i/3|0)*128+k*40;return at(x+8,412+k*60,114,`<svg viewBox="-13 -13 135 135" aria-hidden="true">${live(c)}</svg>`,'hop',`data-r="${c}" aria-label="${c}"`,2+k)}).join('');
-  return `<section class="mura" id="mu" aria-label="もじの むら"><div class="sc" id="sc"><div class="w">${SCENE}${g}${r}</div></div>${S.o.length?'':'<p class="emp">まだ だれも いない むら。<br>じを かくと、うごきだして ここに くるよ</p>'}<button class="bg" id="bg2">おおきく</button></section>`;
+  let g='';
+  const at=(x,y,s,h,cl,a,z)=>`<button class="${cl}" ${a} style="left:${(x/26).toFixed(2)}%;top:${(y/5.4).toFixed(2)}%;width:${(s/26).toFixed(2)}%;z-index:${z};--d:-${(x*7%23)/10}s;--t:${2.2+x%7/5}s">${h}</button>`;
+  WORDS.forEach(([w,x,y,sc],i)=>{const n=Math.min(SHOW,S.w[w]||0),sky=SKY.includes(w),back=BACK.includes(w);
+    for(let k=0;k<n;k++){let X=x,Y=y,s=sc;
+      if(k){X=100+((i*.618+k*.382)%1)*2400; // 2つ目からは、ちらばって来る
+        if(w==='ふね')X=1125+(k%2?-1:1)*(25+k*9);
+        else if(sky)Y=80+(k*47+i*29)%110,s=sc*.75;else if(back)Y=y-4-(k*13%16),s=sc*(w==='さくら'||w==='いえ'?.75:.55);
+        else Y=375+((i*.37+k*.71)%1)*150,s=Math.max(.8,sc)*(.75+(Y-372)/330)}
+      g+=at(X,Y,100*s,pic(w),sky?'fly':back?'':'hop',`data-w="${w}" data-k="${k}" aria-label="${w}"`,back?0:Math.max(1,Math.round((Y-300)/10)))}});
+  let q=0;S.n.forEach(c=>{for(let k=0;k<+c;k++,q++)g+=at(60+(q*397)%2480,170+(q*83)%150,34,cho,'fly','data-w="ちょうちょ" aria-label="ちょうちょ"',30)});
+  return `<section class="mura" id="mu" aria-label="もじの むら"><div class="sc" id="sc"><div class="w">${SCENE}${g}</div></div>${g?'':'<p class="emp">まだ だれも いない むら。<br>なまえを かいて、よんで こよう</p>'}<button class="bg" id="bg2">おおきく</button></section>`;
 }
 function bindVillage(){
   const mu=$('#mu'),sc=$('#sc');
   mu.querySelectorAll('.w>button').forEach(b=>b.onclick=()=>{
-    const c=b.dataset.r,h=c&&near(c);mu.querySelectorAll('.bb').forEach(e=>e.remove());
-    const t=document.createElement('span');t.className='bb';t.textContent=!c?`${b.dataset.w}だよ`:h&&h[1]!==c?`「${h[1]}」に あいたいな`:`「${c}」だよ`;
+    const w=b.dataset.w;mu.querySelectorAll('.bb').forEach(e=>e.remove());
+    const t=document.createElement('span');t.className='bb';if([...w].every(x=>S.v[x])&&PIC[w])t.innerHTML=[...w].map(mine).join('');else t.textContent=w; // 自分の書いた字で、なまえが出る
     b.append(t);if(b.offsetTop-b.offsetHeight<50)t.style.cssText='bottom:auto;top:100%';{const m=mu.getBoundingClientRect(),q=t.getBoundingClientRect(),d=Math.max(0,m.left+8-q.left)-Math.max(0,q.right-m.right+8);if(d)t.style.marginLeft=d+'px'}b.classList.remove('jump');void b.offsetWidth;b.classList.add('jump');setTimeout(()=>{t.remove();b.classList.remove('jump')},1900)});
   $('#bg2').onclick=e=>{const p=(sc.scrollLeft+sc.clientWidth/2)/sc.scrollWidth,on=mu.classList.toggle('big');e.target.textContent=on?'もどる':'おおきく';document.body.style.overflow=on?'hidden':'';sc.scrollLeft=p*sc.scrollWidth-sc.clientWidth/2};
-  const f=fresh.map(k=>mu.querySelector(`[data-r="${k}"],[data-w="${k}"]`)).filter(Boolean),z=f[f.length-1]||mu.querySelector(`[data-r="${S.o[S.o.length-1]}"]`);
-  f.forEach(b=>b.classList.add('in'));fresh=[];if(z)sc.scrollLeft=z.offsetLeft-sc.clientWidth/2;
+  const l=fresh&&mu.querySelectorAll(`[data-w="${fresh}"]`),z=l&&l[l.length-1];
+  if(z){z.classList.add('in');sc.scrollLeft=z.offsetLeft-sc.clientWidth/2}fresh=null;
 }
-let fresh=[];
+let fresh=null;
 /* ---------- ホーム ---------- */
 const mini='<svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="13" fill="none" stroke="#d9381e" stroke-width="5"/></svg>';
 const tile=c=>{const r=S.r[c];return `<button class="t ${r==='o'?'ok':r==='n'?'ng':''}" data-c="${c}" aria-label="${c}${r==='o'?'　できた':r==='n'?'　もういちど':''}"><svg class="g" viewBox="0 0 109 109" aria-hidden="true">${ref(c).map(q=>P(q.d,'#2b2a28',7)).join('')}</svg>${r==='o'?mini:''}</button>`};
@@ -235,14 +234,17 @@ function home(){
   stop();app.className='';
   document.body.style.overflow='';
   const ms=misses(),n=l=>l.filter(c=>S.v[c]).length;
-  app.innerHTML=`<header class="top"><div><h1>さらっと なぞりがき</h1><div class="pt"><span>なかま <b>${S.o.length}</b> / 56</span><span>おきゃくさん <b>${S.w.length}</b> / ${WORDS.length}</span></div></div></header>${village()}
+  app.innerHTML=`<header class="top"><div><h1>さらっと なぞりがき</h1><div class="pt"><span>むらの なかま <b>${total()}</b></span></div></div></header>${village()}
   <main class="wrap">${ms.length?`<button class="again" id="ag">まちがえた じを もういちど（${ms.length}）</button>`:''}
-  <div class="sec"><h2>すうじ</h2><span>${n(NUM)} / 10</span></div><div class="num">${NUM.map(tile).join('')}</div>
-  <div class="sec"><h2>ひらがな</h2><span>${n(KANA)} / 46</span></div>
+  <div class="sec"><h2>だれを よぶ？</h2><span>えを えらんで、なまえを かこう</span></div>
+  <div class="cards">${[...WORDS].sort((a,b)=>a[0].length-b[0].length).map(([w])=>`<button class="${S.w[w]?'has':''}" data-p="${w}">${pic(w)}${w}${S.w[w]?`<i>${S.w[w]}</i>`:''}</button>`).join('')}</div>
+  <div class="sec"><h2>すうじ</h2><span>かいた かずだけ、ちょうちょが くるよ</span></div><div class="num">${NUM.map(tile).join('')}</div>
+  <div class="sec"><h2>ひらがな</h2><span>1じずつ れんしゅう　${n(KANA)} / 46</span></div>
   <div class="kana">${COL.map(l=>[...l].map(c=>c===' '?'<i></i>':tile(c)).join('')).join('')}</div>
   <div class="foot"><button id="tc">先生用</button><span>書き順の線：<a href="https://kanjivg.tagaini.net/" target="_blank" rel="noopener">KanjiVG</a>（© Ulrich Apel、<a href="https://creativecommons.org/licenses/by-sa/3.0/deed.ja" target="_blank" rel="noopener">CC BY-SA 3.0</a>）をもとに一部を直しました</span></div></main>`;
   bindVillage();
   app.querySelectorAll('.t').forEach(b=>b.onclick=()=>{const c=b.dataset.c;open(c,NUM.includes(c)?NUM:KANA)});
+  app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>call(b.dataset.p));
   const ag=$('#ag');if(ag)ag.onclick=()=>open(ms[0],ms);
   $('#tc').onclick=teacher;scrollTo(0,0);
 }
@@ -250,7 +252,7 @@ function teacher(){
   const a=6+Math.floor(Math.random()*4),b=12+Math.floor(Math.random()*7);
   dlg.innerHTML=`<h2>先生用</h2><p>この端末の記録（○と、むらのなかま）をすべて消します。元にはもどせません。<br>${a} × ${b} ＝ <input id="ps" inputmode="numeric" maxlength="4" aria-label="答え"></p><div class="r"><button id="x">やめる</button><button id="er">記録を消す</button></div>`;
   dlg.showModal();$('#x').onclick=()=>dlg.close();
-  $('#er').onclick=()=>{if(+$('#ps').value.replace(/[０-９]/g,c=>c.charCodeAt(0)-65296)===a*b){S={r:{},v:{},o:[],w:[]};fresh=[];save();dlg.close();home()}else $('#ps').value=''};
+  $('#er').onclick=()=>{if(+$('#ps').value.replace(/[０-９]/g,c=>c.charCodeAt(0)-65296)===a*b){S={r:{},v:{},w:{},n:[]};fresh=null;save();dlg.close();home()}else $('#ps').value=''};
 }
 
 /* ---------- れんしゅう ---------- */
@@ -259,14 +261,18 @@ function stop(){cancelAnimationFrame(raf);clearTimeout(timer)}
 const P=(d,c,w,x='')=>`<path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${x}/>`;
 const GRID='<rect x="1" y="1" width="107" height="107" rx="5" fill="#fff" stroke="#8fcaa5" stroke-width="1.4"/><path d="M54.5 2V107M2 54.5H107" stroke="#cfe6d6" stroke-width=".7" stroke-dasharray="3 2.4"/>';
 const ink=p=>'M'+p.map(q=>q[0].toFixed(1)+' '+q[1].toFixed(1)).join('L');
-function open(c,list){
-  stop();cur={c,list,ph:0,k:0,miss:0,free:0,ink:[],bad:0};
+/* えを えらぶ → なまえを 1じずつ かく */
+function call(w){open(w[0],null,{w,i:0})}
+function strip(){const e=$('#st2');if(!e)return;const o=cur.word;e.innerHTML=pic(o.w)+[...o.w].map((x,i)=>`<span class="${i<o.i?'dn':i===o.i?'on':''}">${i<o.i?mine(x):x}</span>`).join('')}
+function open(c,list,word){
+  stop();cur={c,list,word,ph:0,k:0,miss:0,free:0,ink:[],bad:0};
   app.className='play';
   app.innerHTML=`<div class="bar"><button id="hm">もどる</button><ol class="st"><li>1 みる</li><li>2 なぞる</li><li>3 じぶんで</li></ol></div>
-  <div class="main"><div class="side"><p class="say" id="say" aria-live="polite"></p><div id="bt" style="display:contents"></div></div>
+  <div class="main"><div class="side">${word?'<div class="st2" id="st2"></div>':''}<p class="say" id="say" aria-live="polite"></p><div id="bt" style="display:contents"></div></div>
   <div class="box"><svg id="pad" viewBox="0 0 109 109" role="img" aria-label="${c} を かく ところ">${GRID}<g id="bg"></g><g id="wr"></g><g id="hd"></g></svg></div>
   <div class="rt"><span>おてほん</span><svg id="om" viewBox="0 0 109 109" aria-hidden="true"></svg></div></div>`;
-  $('#hm').onclick=home;bind($('#pad'));watch();
+  $('#hm').onclick=home;bind($('#pad'));if(word)strip();
+  if(word&&S.r[c]==='o')free();else watch(); // もう書ける字は、すぐ「じぶんで」から
 }
 const say=(t,ng)=>{const s=$('#say');s.textContent=t;s.classList.toggle('ng',!!ng)};
 function step(i){document.querySelectorAll('.st li').forEach((l,j)=>l.classList.toggle('on',i===j));
@@ -348,31 +354,33 @@ function done(p){
   finish();
 }
 function finish(){
-  const c=cur.c,me=cur,clean=!cur.free,v=cur.ink,first=!S.v[c],L=cur.list;cur.ph=3;
-  S.r[c]=clean?'o':'n';S.v[c]=v;if(first)S.o.push(c);
-  const got=WORDS.map(w=>w[0]).filter(w=>!S.w.includes(w)&&w.includes(c)&&[...w].every(x=>S.v[x]));S.w.push(...got);
-  fresh=[...fresh.filter(x=>x!==c),c,...got];save();
-  const h=NUM.includes(c)?null:near(c)||near(),i=L.indexOf(c),rt=L!==NUM&&L!==KANA,
-    nx=rt?L[i+1]:h?h[1]:L.slice(i+1).concat(L).find(x=>!S.v[x])||L[i+1];
+  const c=cur.c,me=cur,clean=!cur.free,o=cur.word,L=cur.list;cur.ph=3;
+  S.r[c]=clean?'o':'n';S.v[c]=cur.ink;if(L===NUM&&!S.n.includes(c))S.n.push(c);save();
   $('#bg').innerHTML=ref(c).map(r=>P(r.d,'#ffc9a3',9)).join('');
   $('#hd').innerHTML=clean?'<path class="maru" pathLength="1" d="M54 97C28 97 12 78 12 54S30 12 55 12S97 30 97 54S80 97 52 97" fill="none" stroke="#d9381e" stroke-width="3" stroke-linecap="round" opacity=".85"/>':'';
   say(`${clean?'できた！':'かけたね。'} おてほんと くらべて みよう`);
-  btns(`<button id="mr">むらを みる</button><button id="ag2">もういちど</button><button class="go" id="nx">${nx?`つぎは「${nx}」`:'おわり'}</button>`,{mr:home,ag2:free,nx:()=>nx?open(nx,L):home()});
   const on=f=>()=>{if(cur===me&&cur.ph===3&&$('#pad'))f()};
-  timer=setTimeout(on(()=>{ // うごきだす
-    $('#bg').innerHTML=$('#hd').innerHTML='';$('#wr').innerHTML=`<g class="wa"><g transform="translate(9 2) scale(.83)"><g class="al">${live(c,v)}</g></g></g>`;say(`「${c}」が うごきだした！`);
-    timer=setTimeout(on(()=>{$('.wa').classList.add('go2');say(first?`「${c}」は むらへ いったよ`:`「${c}」が あたらしい じに かわったよ`);
-      timer=setTimeout(on(()=>got.length?guest(got,on(tease)):tease()),1500)}),1900)}),1700);
-  function tease(){ // つぎに来るものの かげを見せる
-    if(!h||rt){$('#wr').innerHTML='';return}
-    $('#wr').innerHTML=`<svg x="24" y="14" width="61" height="61">${pic(h[0]).replace('class="pic"','class="pic dark"')}</svg><text x="54.5" y="94" text-anchor="middle" font-size="9" font-weight="900" fill="#2b2a28" font-family="Zen Maru Gothic,sans-serif">なにが くるかな？</text>`;
-    say(h[2]===1?`「${h[1]}」を かくと、なにか くるよ`:`「${h[1]}」と、あと ${h[2]-1}つで なにか くるよ`)}
+  if(o){
+    o.i++;strip();const last=o.i>=o.w.length,go=()=>last?arrive(o.w):open(o.w[o.i],null,o);
+    if(last){S.w[o.w]=(S.w[o.w]||0)+1;fresh=o.w;save()}
+    btns(`<button class="go" id="nx">${last?'よんで みる':`つぎは「${o.w[o.i]}」`}</button>`,{nx:()=>{stop();go()}});
+    timer=setTimeout(on(go),2400);return}
+  const nx=L[L.indexOf(c)+1];
+  btns(`<button id="ag2">もういちど</button><button class="go" id="nx">${nx?`つぎは「${nx}」`:'おわり'}</button>`,{ag2:free,nx:()=>nx?open(nx,L):home()});
+  if(L===NUM)timer=setTimeout(on(()=>{ // かいた かずだけ ちょうちょ
+    const n=+c,k=n<2?1:n<5?2:3,z=n<2?56:n<5?44:32;$('#hd').innerHTML='';$('#bg').innerHTML='';
+    $('#wr').innerHTML=Array.from({length:n},(_,i)=>`<g class="pp" style="animation-delay:${i*.16}s"><svg x="${54.5-k*z/2+i%k*z}" y="${54.5-Math.ceil(n/k)*z/2+(i/k|0)*z}" width="${z}" height="${z}">${cho}</svg></g>`).join('');
+    say(n?`「${c}」だから、ちょうちょが ${c}ひき きたよ`:'「0」だから、1ぴきも こないよ')}),1900);
 }
-/* ことばが そろった */
-function guest(l,then){
-  const w=l[0];
-  dlg.innerHTML=`<div class="wd">${[...w].map(x=>`<svg viewBox="0 0 109 109" aria-hidden="true">${lines(S.v[x],col(x),8)}</svg>`).join(w.length<4?'＋':'')}</div><div class="gs">${pic(w)}</div><h2>「${w}」が きたよ！</h2><p>${w.length}つの じが そろったよ</p><button class="go" id="x">${l.length>1?'まだ くるよ':'やったね'}</button>`;
-  if(!dlg.open)dlg.showModal();$('#x').onclick=()=>{if(l.length>1)return guest(l.slice(1),then);dlg.close();then()};
+/* じぶんの じが、よんだものに かわる */
+function arrive(w){
+  stop();cur.ph=3;const n=w.length,z=Math.min(46,100/n),x0=54.5-n*z/2;$('#bg').innerHTML=$('#hd').innerHTML='';
+  $('#wr').innerHTML=[...w].map((c,i)=>`<g class="fu" style="--x:${(54.5-(x0+(i+.5)*z)).toFixed(1)}px;transform-origin:${x0+(i+.5)*z}px 54.5px"><svg x="${x0+i*z}" y="${54.5-z/2}" width="${z}" height="${z}" viewBox="0 0 109 109">${lines(S.v[c],col(c),9)}</svg></g>`).join('');
+  say(`「${w}」と かけたね`);
+  btns(`<button id="mo">もっと よぶ</button><button class="go" id="mr">むらを みる</button>`,{mo:()=>call(w),mr:home});
+  const me=cur;timer=setTimeout(()=>{if(cur!==me||!$('#pad'))return;
+    $('#wr').innerHTML=`<g class="pp"><svg x="16" y="14" width="77" height="77">${pic(w)}</svg></g>`;
+    say(`「${w}」が むらに きたよ！${S.w[w]>1?` これで ${S.w[w]}`:''}`)},still?900:1700);
 }
 home();
 })();
