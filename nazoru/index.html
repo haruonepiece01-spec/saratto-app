@@ -360,7 +360,7 @@ function finish(){
   btns(`<button id="mr">むらを みる</button><button id="ag2">もういちど</button><button class="go" id="nx">${nx?`つぎは「${nx}」`:'おわり'}</button>`,{mr:home,ag2:free,nx:()=>nx?open(nx,L):home()});
   const on=f=>()=>{if(cur===me&&cur.ph===3&&$('#pad'))f()};
   timer=setTimeout(on(()=>{ // うごきだす
-    $('#bg').innerHTML=$('#hd').innerHTML='';$('#wr').innerHTML=`<g class="wa"><g class="al">${live(c,v)}</g></g>`;say(`「${c}」が うごきだした！`);
+    $('#bg').innerHTML=$('#hd').innerHTML='';$('#wr').innerHTML=`<g class="wa"><g transform="translate(9 2) scale(.83)"><g class="al">${live(c,v)}</g></g></g>`;say(`「${c}」が うごきだした！`);
     timer=setTimeout(on(()=>{$('.wa').classList.add('go2');say(first?`「${c}」は むらへ いったよ`:`「${c}」が あたらしい じに かわったよ`);
       timer=setTimeout(on(()=>got.length?guest(got,on(tease)):tease()),1500)}),1900)}),1700);
   function tease(){ // つぎに来るものの かげを見せる
