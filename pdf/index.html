@@ -91,8 +91,6 @@ h3{margin:16px 0 6px;font-size:15px;font-weight:700;color:var(--sub)}
 #bar>*{max-width:480px;margin-inline:auto}
 #msg{margin:0 auto 6px;font-size:15px;font-weight:700;line-height:1.4}#msg:empty{display:none}
 #msg button,#msg a{min-height:44px;margin-left:8px;border:0;background:none;color:var(--gd);font-weight:900;text-decoration:underline}
-#nm{display:flex;align-items:center;gap:8px;margin-bottom:6px;font-size:14px;font-weight:700}#nm span{flex:none}
-#name{flex:1;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:0 12px;font-size:16px;font-weight:700;background:#fff}
 #save{position:relative;display:block;overflow:hidden;width:100%;min-height:60px;border:0;border-radius:20px;background:var(--gd);color:#fff;font-size:20px;font-weight:900}
 #save:disabled{opacity:1}#save i{position:absolute;inset:0 auto 0 0;width:0;background:#2fae76}#save span{position:relative}
 dialog{width:min(96vw,760px);max-width:none;max-height:96vh;border:0;border-radius:18px;padding:12px;color:var(--ink)}dialog::backdrop{background:#143224aa}
@@ -107,7 +105,19 @@ dialog{width:min(96vw,760px);max-width:none;max-height:96vh;border:0;border-radi
 <p><b>できない形があったら、お知らせください。</b><br><a href="https://saratto-app.com/?app=pdf">さらっとアプリの「声」の欄から知らせる</a></p></section>
 <p id="credit">つくった人：ひろき　<a href="https://saratto-app.com/">さらっとアプリの一覧へ</a></p>
 </main>
-<div id="bar" hidden><p id="msg" role="status"></p><label id="nm"><span>名前</span><input id="name" autocomplete="off" enterkeyhint="done"></label><button type="button" id="save"><i></i><span></span></button></div>
+<div id="bar" hidden><p id="msg" role="status"></p><button type="button" id="save"><i></i><span></span></button></div>
+<style>
+#ndlg{width:min(94vw,480px);padding:18px 16px}#ndlg h2{outline:none;font-size:20px;text-align:center}
+#nbox{position:relative}#name{width:100%;min-height:54px;border:2px solid var(--g);border-radius:14px;padding:0 50px 0 14px;font-size:18px;font-weight:700;background:#fff}
+#nclr{position:absolute;right:4px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:22px;font-weight:900}
+#old{margin-top:12px}#old h3{margin:0 0 6px}#names{display:flex;flex-direction:column;gap:6px;max-height:min(34vh,290px);overflow-y:auto;margin:0;padding:0;list-style:none}
+#names li{flex:none;display:flex;border-radius:12px;background:var(--pale)}#names button{min-height:46px;border:0;background:none;color:var(--gd);font-weight:700}
+#names .pick{flex:1;padding:6px 14px;text-align:left;line-height:1.35;overflow-wrap:anywhere}#names .off{flex:none;width:46px;color:var(--sub);font-size:18px}
+#ngo{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:18px;background:var(--gd);color:#fff;font-size:20px;font-weight:900}
+#nno{width:100%;min-height:46px;margin-top:6px;border:0;background:none;color:var(--gd);font-weight:900}
+</style>
+<dialog id="ndlg" aria-labelledby="nh"><form id="nform"><h2 id="nh" tabindex="-1" autofocus>PDFの名前</h2><div id="nbox"><input id="name" autocomplete="off" enterkeyhint="done" aria-labelledby="nh" maxlength="80"><button type="button" id="nclr" aria-label="名前を全部消す">×</button></div>
+<div id="old"><h3>前につけた名前</h3><ul id="names"></ul></div><button type="submit" id="ngo">この名前で保存</button><button type="button" id="nno">もどる</button></form></dialog>
 <dialog id="dlg" aria-label="ページを大きく見る"><div id="big"></div><p id="dn"></p><div id="dact">
 <button type="button" data-d="prev"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg>前へ</button>
 <button type="button" data-d="rot"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>回す</button>
@@ -185,7 +195,7 @@ function sheets(){
 /* ---- 画面 ---- */
 const ROT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-3-6.2M20 3v5h-5"/></svg>',DEL='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
 function draw(){
- const has=items.length>0;document.body.classList.toggle('has',has);$('dt').textContent=has?'＋ 写真やPDFをたす':'写真やPDFをえらぶ';$('try').hidden=$('safe').hidden=has;$('ed').hidden=!has;if(!has&&!$('msg').textContent&&!busy)$('bar').hidden=true;$('nm').hidden=$('save').hidden=!has;if(has)$('bar').hidden=false;
+ const has=items.length>0;document.body.classList.toggle('has',has);$('dt').textContent=has?'＋ 写真やPDFをたす':'写真やPDFをえらぶ';$('try').hidden=$('safe').hidden=has;$('ed').hidden=!has;if(!has&&!$('msg').textContent&&!busy)$('bar').hidden=true;$('save').hidden=!has;if(has)$('bar').hidden=false;
  $('grid').innerHTML=items.map((o,i)=>`<li data-id="${o.id}"><span class="no">${i+1}</span><button type="button" class="pic" aria-label="${i+1}番。押すと大きく見えます。矢印キーで動かせます"><img src="${o.url}" alt="" draggable="false"></button><div class="act"><button type="button" data-a="rot" aria-label="${i+1}番を回す">${ROT}</button><small>${o.k==='pdf'?'PDF':'写真'}</small><button type="button" data-a="del" aria-label="${i+1}番を消す">${DEL}</button></div></li>`).join('');
  $('popt').hidden=!items.some(o=>o.k==='img');
  all('#lay button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.n===S.n));all('#q button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.q===S.q));
@@ -243,15 +253,23 @@ async function build(on){
  return new Blob([await out.save()],{type:'application/pdf'});
 }
 let dl=null;if(window.claude?.use)claude.use('downloads').then(d=>dl=d).catch(()=>{});
-$('name').oninput=()=>{named=true;made=null};$('name').onkeydown=e=>{if(e.key==='Enter')e.target.blur()};
-$('save').onclick=async()=>{
+/* 名前をつける：前につけた名前はこの端末の中だけにおぼえる（新しい順に20こ） */
+const NKEY='saratto-pdf-names-v1';let names=[];try{const a=JSON.parse(localStorage.getItem(NKEY)||'[]');if(Array.isArray(a))names=a.filter(n=>typeof n==='string'&&n).slice(0,20)}catch(e){}
+const clean=()=>$('name').value.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,80),keepNames=()=>{try{localStorage.setItem(NKEY,JSON.stringify(names))}catch(e){}};
+function drawNames(){$('old').hidden=!names.length;$('names').innerHTML=names.map((n,i)=>`<li><button type="button" class="pick" data-i="${i}">${esc(n)}</button><button type="button" class="off" data-i="${i}" aria-label="「${esc(n)}」を候補から消す">×</button></li>`).join('')}
+$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.className==='off'){names.splice(i,1);keepNames();return drawNames()}$('name').value=names[i];named=true;made=null};
+$('name').oninput=()=>{named=true;made=null};$('nclr').onclick=()=>{$('name').value='';named=true;made=null;$('name').focus()};
+$('save').onclick=()=>{if(busy||!items.length)return;drawNames();$('ndlg').showModal();$('nh').focus()};
+$('nno').onclick=()=>$('ndlg').close();$('ndlg').onclick=e=>{if(e.target===$('ndlg'))$('ndlg').close()};
+$('nform').onsubmit=e=>{e.preventDefault();$('ndlg').close();saveAs()};
+async function saveAs(){
  if(busy||!items.length)return;busy++;const b=$('save'),bar=b.firstChild,lab=b.lastChild;b.disabled=true;say('');
  try{
   if(!made){lab.textContent='PDFをつくっています…';made=await build(p=>bar.style.width=p*100+'%')}
-  const file=($('name').value.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,80)||'まとめ')+'.pdf',mb=made.size/1048576,sz=mb<.1?'0.1MBより小さい':mb.toFixed(1)+'MB';lab.textContent='保存しています…';let ex;
+  const nm=clean()||'まとめ',file=nm+'.pdf',mb=made.size/1048576,sz=mb<.1?'0.1MBより小さい':mb.toFixed(1)+'MB';lab.textContent='保存しています…';let ex;
   if(window.claude?.use){if(!dl)throw Object.assign(Error(),{code:'nodl'});await dl.save({filename:file,data:made})}
   else{const u=URL.createObjectURL(made),a=document.createElement('a');a.href=u;a.download=file;document.body.append(a);a.click();a.remove();const v=document.createElement('a');v.href=u;v.target='_blank';v.textContent='ひらいて見る';ex=[v];setTimeout(()=>URL.revokeObjectURL(u),6e5)}
-  say(`できました（${sz}）`,ex);
+  names=[nm,...names.filter(n=>n!==nm)].slice(0,20);keepNames();say(`「${nm}」ができました（${sz}）`,ex);
  }catch(e){console.error(e);say({nodl:'まだ保存の準備ができていません。少し待って、もう一度おしてください。',declined:'保存をやめました。',host_unavailable:'このアプリでは保存できません。ブラウザで開いてください。'}[e?.code]||(e?.message==='lib'?'部品を読みこめません。ネットのつながりを確かめてください。':'PDFにできませんでした。写真を減らすか、「軽い」にしてためしてください。'))}
  finally{busy--;b.disabled=false;bar.style.width=0;draw()}
 };
