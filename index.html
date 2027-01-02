@@ -1388,6 +1388,8 @@ var APPS = DATA.apps || [];
     var box = $("visits"), vid = "", me = false;
     try {
       if (/[?&]me=1/.test(location.search)) localStorage.setItem("hako_me", "1");
+      // ?me=0 で「数えない」を取り消す
+      if (/[?&]me=0/.test(location.search)) localStorage.removeItem("hako_me");
       // 旧サイトの「新サイトをひらく」から来た人は、同じ番号を引きついで人数を重ねない
       var from = location.hash.match(/^#v=([a-z0-9]{8,40})(\.me)?$/);
       if (from) {
