@@ -112,7 +112,7 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:#143224cc}
 <div id="bar" hidden><p id="msg" role="status"></p><label id="next" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8h4l2-3h6l2 3h4v11H3z"/><circle cx="12" cy="13" r="3.6"/></svg><span>つぎを撮る</span><input type="file" class="one" accept="image/*" capture="environment"></label><button type="button" id="save"><i></i><span></span></button></div>
 <style>
 #ndlg{width:min(94vw,480px);max-height:96dvh;overflow:auto;border-radius:18px;padding:18px 16px}#ndlg h2{outline:none;font-size:20px;text-align:center}
-#nbox{position:relative}#name{width:100%;min-height:54px;border:2px solid var(--g);border-radius:14px;padding:0 50px 0 14px;font-size:18px;font-weight:700;background:#fff}
+#nbox{position:relative}#ttl{display:block;width:100%;height:54px;resize:none;overflow:hidden;white-space:nowrap;line-height:28px;font-family:inherit;color:inherit;border:2px solid var(--g);border-radius:14px;padding:11px 50px 11px 14px;font-size:18px;font-weight:700;background:#fff}
 #nclr{position:absolute;right:4px;top:5px;width:44px;height:44px;border:0;background:none;color:var(--sub);font-size:22px;font-weight:900}
 #kinds{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:10px}#kinds button{flex:0 0 auto;min-height:44px;padding:0 10px;border:1.5px solid var(--line);border-radius:22px;background:#fff;font-weight:700;font-size:15px}
 #old{margin-top:12px}#old h3{margin:0 0 6px}#names{display:flex;flex-direction:column;gap:6px;max-height:min(30vh,240px);overflow-y:auto;margin:0;padding:0;list-style:none}
@@ -121,7 +121,7 @@ dialog{border:0;color:var(--ink)}dialog::backdrop{background:#143224cc}
 #ngo{width:100%;min-height:58px;margin-top:14px;border:0;border-radius:18px;background:var(--gd);color:#fff;font-size:20px;font-weight:900}
 #nno{width:100%;min-height:46px;margin-top:6px;border:0;background:none;color:var(--gd);font-weight:900}
 </style>
-<dialog id="ndlg" aria-labelledby="nh"><form id="nform"><h2 id="nh" tabindex="-1" autofocus>PDFの名前</h2><div id="nbox"><input id="name" autocomplete="off" enterkeyhint="done" aria-labelledby="nh" maxlength="80"><button type="button" id="nclr" aria-label="名前を全部消す">×</button></div><div id="kinds"></div>
+<dialog id="ndlg" aria-labelledby="nh"><form id="nform"><h2 id="nh" tabindex="-1" autofocus>PDFの名前</h2><div id="nbox"><textarea id="ttl" rows="1" autocorrect="on" enterkeyhint="done" aria-label="PDFのタイトル" maxlength="80"></textarea><button type="button" id="nclr" aria-label="名前を全部消す">×</button></div><div id="kinds"></div>
 <div id="old"><h3>前につけた名前</h3><ul id="names"></ul></div><button type="submit" id="ngo">この名前で保存</button><button type="button" id="nno">もどる</button></form></dialog>
 <dialog id="dlg" aria-label="ページを大きく見る"><div id="tabs"><button type="button" data-t="see">できあがり</button><button type="button" data-t="edge">紙の角</button><button type="button" data-t="hide">名前をかくす</button></div>
 <div id="big"><div id="st"></div><div id="lens" hidden></div></div><p id="dn"></p><div class="row" id="sub"></div>
@@ -331,16 +331,19 @@ function stop(){stream?.getTracks().forEach(t=>t.stop());stream=null;$('v').srcO
 $('sd').onclick=()=>$('shot').close();$('shot').onclose=stop;
 
 /* ---- PDF ---- */
-const two=n=>String(n).padStart(2,'0'),stamp=()=>{const d=new Date();return two(d.getMonth()+1)+two(d.getDate())},setName=t=>{$('name').value=stamp()+'_'+t};
+const two=n=>String(n).padStart(2,'0'),stamp=()=>{const d=new Date();return two(d.getMonth()+1)+two(d.getDate())},setName=t=>{$('ttl').value=stamp()+'_'+t};
 $('kinds').innerHTML=['ノート','テスト','プリント','作文','連絡帳'].map(t=>`<button type="button">${t}</button>`).join('');$('kinds').onclick=e=>{const b=e.target.closest('button');if(!b)return;setName(b.textContent);named=true};
-$('name').oninput=()=>named=true;$('nclr').onclick=()=>{$('name').value='';named=true;$('name').focus()};
+$('ttl').oninput=()=>named=true;$('nclr').onclick=()=>{$('ttl').value='';named=true;$('ttl').focus()};
 /* 前につけた名前：この端末の中だけにおぼえる（新しい順に20こ）。きょうの日付で始まる名前は {日付} にしておき、次はその日の日付で出す */
 const NKEY='saratto-scan-names-v1',DT='{日付}';let names=[];try{const a=JSON.parse(localStorage.getItem(NKEY)||'[]');if(Array.isArray(a))names=a.filter(n=>typeof n==='string'&&n).slice(0,20)}catch(e){}
-const clean=()=>$('name').value.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,80),keepNames=()=>{try{localStorage.setItem(NKEY,JSON.stringify(names))}catch(e){}},shown=n=>n.startsWith(DT)?stamp()+n.slice(DT.length):n;
+const clean=()=>$('ttl').value.replace(/[\\/:*?"<>|\x00-\x1f]/g,' ').trim().slice(0,80),keepNames=()=>{try{localStorage.setItem(NKEY,JSON.stringify(names))}catch(e){}},shown=n=>n.startsWith(DT)?stamp()+n.slice(DT.length):n;
 function drawNames(){$('old').hidden=!names.length;$('names').replaceChildren(...names.map((n,i)=>{const li=document.createElement('li');for(const c of['pick','off']){const b=document.createElement('button');b.type='button';b.className=c;b.dataset.i=i;b.textContent=c==='pick'?shown(n):'×';if(c==='off')b.setAttribute('aria-label',`「${shown(n)}」を候補から消す`);li.append(b)}return li}))}
-$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.className==='off'){names.splice(i,1);keepNames();return drawNames()}$('name').value=shown(names[i]);named=true};
+$('names').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i;if(b.className==='off'){names.splice(i,1);keepNames();return drawNames()}$('ttl').value=shown(names[i]);named=true};
 $('nno').onclick=()=>$('ndlg').close();$('ndlg').onclick=e=>{if(e.target===$('ndlg'))$('ndlg').close()};
-$('save').onclick=()=>{if(busy||on||!items.length)return;drawNames();$('ndlg').showModal();$('nh').focus()};$('nform').onsubmit=e=>{e.preventDefault();$('ndlg').close();saveAs()};
+$('save').onclick=()=>{if(busy||on||!items.length)return;drawNames();$('ndlg').showModal();$('nh').focus()};/* iPhoneが「人の名前の欄」と思って予測変換を連絡先にかえてしまうので、1行のtextareaにしている */
+$('ttl').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();$('nform').requestSubmit()}});
+$('ttl').addEventListener('input',e=>{if(!e.isComposing&&/[\r\n]/.test(e.target.value))e.target.value=e.target.value.replace(/[\r\n]+/g,' ')});
+$('nform').onsubmit=e=>{e.preventDefault();$('ndlg').close();saveAs()};
 async function build(prog){const k=72/25.4,n=v=>+v.toFixed(3),enc=new TextEncoder(),parts=[],off=[];let len=0;const put=x=>{const b=typeof x==='string'?enc.encode(x):x;parts.push(b);len+=b.size??b.length},obj=(i,...x)=>{off[i]=len;put(i+' 0 obj\n');x.forEach(put);put('\nendobj\n')},N=items.length;
  put('%PDF-1.5\n');put(new Uint8Array([37,226,227,207,211,10]));obj(1,'<</Type/Catalog/Pages 2 0 R>>');obj(2,`<</Type/Pages/Kids[${items.map((_,i)=>3+i*3+' 0 R').join(' ')}]/Count ${N}>>`);
  for(let i=0;i<N;i++){const o=items[i],s=o.rot%180!==0,pw=s?o.h:o.w,ph=s?o.w:o.h;let b=o.page;if(o.rot||o.masks.length){const c=finish(await load(o.page),o.w,o.h,o);b=await blobOf(c,QL[S.q][1]+.06);c.width=1}
